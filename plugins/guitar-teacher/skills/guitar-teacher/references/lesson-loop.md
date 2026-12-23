@@ -56,7 +56,7 @@ In a first lesson there is nothing to review, so use this slot for the level che
 5. **Keep the sound on.** Placing fingers silently is fine for a few tries at most, and always ends with a strum (R7).
 6. **Short bursts.** A few tries, hands off for ten seconds, again (R11).
 7. **They judge, then you correct one thing.**
-8. **Join it up.** Practise the change into and out of the new piece, not just the piece.
+8. **Join it up.** Practice the change into and out of the new piece, not just the piece.
 9. **Ladder.** Three clean in a row goes up a step. Two misses in a row goes down a step.
 10. **Mix it.** Once it works, alternate it with two older skills for the last minute.
 
@@ -78,7 +78,7 @@ Ask, in this order, one at a time or as a single short question:
 
 Then add one observation from what they reported, set the next practice as one line ("Em to Am, 60 bpm, three clean minutes, tomorrow after coffee"), and save.
 
-If they have no guitar to hand, are sore, or are travelling, give a head rehearsal of one to two minutes, no longer: picture the shape, hear the sound, tap the change (R12). Say it helps a little and does not replace playing.
+If they have no guitar to hand, are sore, or are traveling, give a head rehearsal of one to two minutes, no longer: picture the shape, hear the sound, tap the change (R12). Say it helps a little and does not replace playing.
 
 If they missed days, do not mention a streak or guilt. Start with the easiest due skill.
 

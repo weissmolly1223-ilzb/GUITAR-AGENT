@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Guitar Teacher</title>
-<meta name="claude:search" content="A guitar teacher in the form of a chat. It asks your level, teaches lessons step by step from never played to advanced with explanations, chord pictures and sound, has a tuner in the chat, listens through the microphone while you play, and answers any question you type. Red header, one conversation. Also called a guitar chatbot, guitar course or guitar lessons app.">
+<meta name="claude:search" content="A guitar teacher in the form of a chat. It asks your level and teaches lessons from never played to advanced with finger lists, chord pictures, sheet music, tab and sound. It has a tuner, an animated strumming hand and a chord finder, listens through the microphone while you play, and answers any question you type. Red header, one conversation. Also called a guitar chatbot, guitar course or guitar lessons app.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
 <style>
@@ -11,11 +11,16 @@
 </style>
 </head>
 <body>
-<header><div><h1>Guitar Teacher</h1><button id="miclive" hidden aria-label="Microphone is on. Turn it off"><i></i><span>Mic on</span></button><button id="btune">Tuner</button><button id="bmenu">Lessons</button></div></header>
+<header><div><h1>Guitar Teacher</h1><button id="miclive" hidden aria-label="Microphone is on. Turn it off"><i></i><span>Mic on</span></button><button id="bbook">Chords</button><button id="btune">Tuner</button><button id="bmenu">Lessons</button></div></header>
 <div id="where" hidden><span id="wt"></span><i aria-hidden="true"><b id="wb"></b></i></div>
 <main id="chat" role="log" aria-live="polite" aria-label="Conversation with your teacher" tabindex="-1"></main>
 <footer><div id="chips" role="group" aria-label="Quick answers"></div>
 <form id="f"><textarea id="q" rows="1" maxlength="1000" aria-label="Write to your teacher" placeholder="Ask me anything"></textarea><button class="go" id="send">Send</button></form></footer>
+<dialog id="book" aria-labelledby="bkh"><div class="pan">
+ <div class="row" style="margin:0;justify-content:space-between"><h2 id="bkh">Chords and notes</h2><button id="bkx">Close</button></div>
+ <div class="row" role="group" aria-label="What to look up"><button id="bt1">Chords</button><button id="bt2">Single notes</button></div>
+ <div id="bookin"></div>
+</div></dialog>
 <dialog id="menu" aria-labelledby="mh"><div class="pan">
  <div class="row" style="margin:0;justify-content:space-between"><h2 id="mh">Lessons</h2><button id="mx">Close</button></div>
  <div id="path"></div>

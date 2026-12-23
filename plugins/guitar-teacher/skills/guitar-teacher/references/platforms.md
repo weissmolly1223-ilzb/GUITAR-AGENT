@@ -15,7 +15,7 @@ Take the first row that fits.
 | Claude Code running on their own computer | Run `python3 <skill folder>/scripts/studio.py` **in the background** (it keeps running), or give them the command. It opens `http://localhost:8765/guitar-studio.html`, and the microphone works there. In a cloud session they cannot reach that address, so send them the file instead. |
 | None of these | Teach without it. Count aloud, tap a foot, and use the text diagrams in `music.md`. |
 
-The **Tuner** and **Lessons** buttons are at the top. Lessons also holds the level, left-handed pictures, reading aloud, the microphone, and copying or erasing progress.
+The **Chords**, **Tuner** and **Lessons** buttons are at the top. Chords is a look-up: any chord or any spot on the neck, with the finger to use, the notes, sheet music and tab. Lessons also holds the level, left-handed pictures, reading aloud, the microphone, and copying or erasing progress.
 
 ## What works where
 

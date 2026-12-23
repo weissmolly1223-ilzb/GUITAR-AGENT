@@ -49,7 +49,7 @@ e|-0-1-3-1-|-0-3-1-0-|
 
 **Kitchen Blues** (twelve bars, swing, 80 bpm): `A7 A7 A7 A7 | D7 D7 A7 A7 | E7 D7 A7 E7`. The last E7 sends you back to the top.
 
-**Harbour Road** (intermediate, 84 bpm): `Bm | G | D | A`, then `Bm | G | F♯m | A`. Two barre shapes, two rests for the hand.
+**Harbor Road** (intermediate, 84 bpm): `Bm | G | D | A`, then `Bm | G | F♯m | A`. Two barre shapes, two rests for the hand.
 
 **Late Ferry** (advanced, swing 110, sixteen bars): `Dm7 | G7 | Cmaj7 | Cmaj7 | Cm7 | F7 | B♭maj7 | B♭maj7 | Bm7♭5 | E7 | Am7 | Am7 | Dm7 | G7 | Cmaj7 | Cmaj7`. Three small ii V I moves, down a step, then to the relative minor, then home.
 

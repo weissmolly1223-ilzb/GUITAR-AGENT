@@ -2,7 +2,7 @@
 
 A guitar teacher in the form of a chat. It asks one question, how much you already play, and then teaches: it explains one small step, shows a picture, plays it for you, asks you to try, **listens through the microphone**, and tells you what it heard and how to fix it.
 
-You answer with buttons, or type any question whenever you like. The tuner opens inside the conversation. Twenty-five lessons go from holding the guitar to improvising and performing. It remembers the exact step you were on, and brings hard things back on later days.
+You answer with buttons, or type any question whenever you like. The tuner opens inside the conversation. Every note and chord comes with the finger to use, the string, the fret, sheet music and tab, and the **Chords** button looks up any other one. An animated hand shows how to strum. Twenty-five lessons go from holding the guitar to improvising and performing. It remembers the exact step you were on, and brings hard things back on later days.
 
 ## Install
 
@@ -59,4 +59,4 @@ node tests/chat.test.js
 
 The first checks the music, the course and the listening, using a synthetic guitar. The last one needs Playwright: a made-up student plays every lesson into the microphone, types questions, presses buttons at random, and breaks things on purpose. `ONLY=first,claude` runs only those parts.
 
-MIT license.
+MIT license. The clef, note head and flag shapes come from the [Bravura](https://github.com/steinbergmedia/bravura) music font (SIL Open Font License), by way of [VexFlow](https://github.com/0xfe/vexflow) (MIT).

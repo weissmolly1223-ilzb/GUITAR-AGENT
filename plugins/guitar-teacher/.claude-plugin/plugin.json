@@ -1,6 +1,6 @@
 {
   "name": "guitar-teacher",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "A guitar teacher you chat with: it explains step by step, answers questions, tunes your guitar, listens to you play, and moves you up.",
   "author": { "name": "weissmolly1223-ilzb" },
   "license": "MIT",

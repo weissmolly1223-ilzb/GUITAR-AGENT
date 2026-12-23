@@ -29,7 +29,7 @@ One JSON object. In a code it follows the words `GUITAR-PROGRESS`.
 ```
 
 - `level`: `never`, `beginner`, `intermediate` or `advanced`.
-- `units`: lessons finished on the lesson page (n1 to n6, b1 to b6, i1 to i7, a1 to a6). The page offers the first unfinished one at their level. Leave this part alone unless they ask to repeat or skip a lesson.
+- `units`: lessons finished on the lesson page (m1 to m6, b1 to b6, i1 to i7, a1 to a6). The page offers the first unfinished one at their level. Leave this part alone unless they ask to repeat or skip a lesson.
 - `pos`: the lesson and step they are in the middle of (`unit`, `step`, `at`). Leave it alone.
 - `prefs.voice` and `prefs.mic`: their choice about reading aloud and listening.
 - Skill ids are lowercase words joined with hyphens. `count` holds changes per minute. `hard` is what gave trouble.

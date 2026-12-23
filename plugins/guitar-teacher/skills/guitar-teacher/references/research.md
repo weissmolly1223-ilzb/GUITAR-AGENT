@@ -18,9 +18,9 @@ How this file was made: every numbered source was opened through the U.S. Nation
 | R4 | Recalling something beats re-reading it: reported meta-analytic effect g = 0.50, and g = 0.50 in classrooms [9]. The benefit depends on recall mostly succeeding: with low success in practice it could reverse once learners got feedback on later tests [10]. | Strong for facts. Not established for playing. | Other | **Recall before you look.** Ask for the shape, note or tune from memory first, then show it. If recall fails twice, make it easier instead of testing again. |
 | R5 | In music, 15 studies with 401 participants gave no consistent winner between focusing on the body and focusing on the sound or result [11]. In sport, the reported advantage of an outside focus shrank to about g = 0.01 for performance after a correction for publication bias, as described in [12]. A focus further from the body did better than a near one in 20 trials [13]. | Mixed | Music, other | **One cue at a time, usually the sound.** Start with a cue about the result ("let every string ring"). If that does not fix it, give one body cue. Never stack cues. |
 | R6 | How often to give feedback is unsettled. In a balance task only the group with feedback on 67% of tries improved [14]. In an arm-coordination task feedback on every try beat every other try [15]. | Mixed | Other | **Learner judges first.** Ask what they heard, then add one correction. Give new skills more feedback and familiar ones less. |
-| R7 | 115 students, 56 of them guitarists, practised 12 minutes a day for 5 days per condition. Playing with sound gave the fewest wrong notes. Listening to the piece helped phrasing, articulation and smoothness. Silent practice helped the rhythm. Beginners gained most from hearing the sound [16]. | Weak to mixed: one well-sized study | **Guitar**, music | **Hear it, then play it.** Play or describe the target sound before the learner tries it. Beginners always practise with sound on. |
+| R7 | 115 students, 56 of them guitarists, practiced 12 minutes a day for 5 days per condition. Playing with sound gave the fewest wrong notes. Listening to the piece helped phrasing, articulation and smoothness. Silent practice helped the rhythm. Beginners gained most from hearing the sound [16]. | Weak to mixed: one well-sized study | **Guitar**, music | **Hear it, then play it.** Play or describe the target sound before the learner tries it. Beginners always practice with sound on. |
 | R8 | Novices learning a short piano sequence transferred better to new speeds and new sequences when tempo varied less and changed in order instead of at random [17]. | Weak: one study | Music | **Climb the tempo ladder.** Start where it is clean, move up in small ordered steps, step down after misses. No random tempo jumps for new players. |
-| R9 | Scale playing is least steady at the joins between chunks [18]. Pianists made bigger errors at chunk joins when disturbed, and training the joins made them steadier [19]. In sight-reading, chunk-friendly material did not explain eye movements in one study [20]. Practising chords trained the hand posture itself, and finger interference faded for some chords only [21]. | Weak to mixed | Music, other | **Small pieces, then the joins.** Learn a shape as one hand posture, and drill the change between chunks as its own exercise. |
+| R9 | Scale playing is least steady at the joins between chunks [18]. Pianists made bigger errors at chunk joins when disturbed, and training the joins made them steadier [19]. In sight-reading, chunk-friendly material did not explain eye movements in one study [20]. Practicing chords trained the hand posture itself, and finger interference faded for some chords only [21]. | Weak to mixed | Music, other | **Small pieces, then the joins.** Learn a shape as one hand posture, and drill the change between chunks as its own exercise. |
 | R10 | Losing a full night of sleep hurts memory, after learning (g = 0.28) and more so before it (g = 0.62). The authors found signs of publication bias and very low power [22]. | Mixed: solid that sleep loss hurts, unsettled that sleep adds skill | Other | **Stop while it is still good.** Prefer several short days over one long late session. Re-test new skills the next day before moving on. Do not say that sleep will finish the learning. |
 | R11 | Performance on a new key sequence improved mainly across 10-second rests, replicated online [23, 24]. Whether this lasts, or partly reflects fatigue wearing off, is debated. | Mixed on meaning | Other | **Play a little, rest a little.** Early on, play in short bursts with a few seconds of rest. Sold as comfort and focus, not as a memory trick. |
 | R12 | Expert pianists improved a hard passage by mental practice, though less than by playing it [25]. Pianists with better auditory imagery learned melodies more accurately [26]. Imagery helped athletes across 86 studies, with about ten minutes three times a week looking best [27]. | Mixed, leaning positive. Smaller than real practice. | Music, other | **Rehearse in your head.** Use 1 to 2 minutes when hands need rest or there is no guitar. Never as a replacement for playing. |
@@ -38,7 +38,7 @@ How this file was made: every numbered source was opened through the U.S. Nation
 |---|---|
 | "10,000 hours makes you an expert." | Practice explained about a quarter of the differences between violinists in the replication, and it was not a threshold [2]. People need different amounts. |
 | "Practice makes perfect, talent is a myth." | Practice accounted for roughly a third of reliable differences in music in an earlier analysis, leaving most of it to other factors [37]. |
-| "Teach to your learning style (visual, auditory, kinaesthetic)." | A 2024 meta-analysis found a modest average benefit (g = 0.31), but only 26% of measures showed the pattern the theory needs, study quality was low, and the authors advise against adopting it [38]. Use sight, sound and touch for everyone. |
+| "Teach to your learning style (visual, auditory, kinesthetic)." | A 2024 meta-analysis found a modest average benefit (g = 0.31), but only 26% of measures showed the pattern the theory needs, study quality was low, and the authors advise against adopting it [38]. Use sight, sound and touch for everyone. |
 | "It takes 21 days to build a habit." | Around two months at the median, with huge variation [33]. |
 | "Sleep on it and you will play it better." | Losing sleep hurts. Extra gains from sleep itself are disputed [22]. |
 | "Always focus on the sound, never on your hands." | No consistent winner in music studies [11]. |
@@ -46,7 +46,7 @@ How this file was made: every numbered source was opened through the U.S. Nation
 | "Less feedback is always better." | Studies point both ways [14, 15]. |
 | "Perfect pitch can't be learned by adults", and the opposite advert, "anyone can learn it in weeks." | A few selected adults reached it after eight weeks of training. Most improved only modestly [39]. Relative pitch is the useful goal here. |
 | "Warming up prevents injury." | Unproven [34]. Still cheap and sensible. |
-| "Just believe you can grow and you will improve." | Two meta-analyses of growth-mindset programmes reached opposite conclusions on the same studies [40]. Praise specific work instead. |
+| "Just believe you can grow and you will improve." | Two meta-analyses of growth-mindset programs reached opposite conclusions on the same studies [40]. Praise specific work instead. |
 
 ## What nobody has tested
 
@@ -101,11 +101,11 @@ All open at `https://pmc.ncbi.nlm.nih.gov/articles/` followed by the ID.
 
 ## Guides and books behind the lessons on the page
 
-The table above says how to practise. The lessons also needed the craft itself: how to hold, press, strum and change. That came from these.
+The table above says how to practice. The lessons also needed the craft itself: how to hold, press, strum and change. That came from these.
 
 **Old methods, passages read in scans on archive.org (public domain):**
 - Matteo Carcassi, *New and Improved Method for the Guitar*, 1853 edition: https://archive.org/details/newimprovedmeth00carc. Curved fingers that drop like little hammers, press close to the fret, thumb behind the neck for the barre, place the whole chord before breaking it up.
-- *A Complete Method for the Guitar*, 1858: https://archive.org/details/completemethodfo00fede. Play very slowly, count four aloud, think of the distance before you move, practise the hard bars instead of the whole piece.
+- *A Complete Method for the Guitar*, 1858: https://archive.org/details/completemethodfo00fede. Play very slowly, count four aloud, think of the distance before you move, practice the hard bars instead of the whole piece.
 - Justin Holland, *Comprehensive Method for the Guitar*, 1874: https://archive.org/details/hollandscomprehe00holl.
 - William Foden, *Grand Method for Guitar*, book 1, 1920: https://archive.org/details/fodens-grand-method-for-guitar-book-1.
 
@@ -113,6 +113,12 @@ The table above says how to practise. The lessons also needed the craft itself: 
 - Wikibooks, *Guitar* (the basics, open and barre chords, strumming, picking, slurs, bending, rhythm, scales, tablature): https://en.wikibooks.org/wiki/Guitar
 - Acoustic Guitar magazine, blues soloing basics: https://acousticguitar.com/blues-soloing-basics-learn-to-improvise-on-the-12-bar-minor-pentatonic-scale/
 - Berklee Online, voice leading for guitar: https://online.berklee.edu/takenote/voice-leading-for-guitar/
+
+**Order of the first lessons.** The six lessons for someone who has never played follow what the common methods share: first the guitar, tuning, position and the notes of one string at a time, read from a staff, and soon after that the open chords, steady strumming and whole songs.
+- A library record of *Hal Leonard Guitar Method, Book 1* lists: your guitar, tuning, playing position, musical symbols, notes on the first string, second string, third string, chord chart: https://catalog.lib.ecu.edu/catalog/4679757. Only the contents list was seen, not the book.
+- JustinGuitar starts Grade 1 with the A and D chords and a first song, and has rhythm and chord changes in the second module: https://community.justinguitar.com/c/beginner-guitar-course-grade-one/34. Seen in search results only.
+
+**Videos.** The page links to lessons by other teachers on YouTube and JustinGuitar. They were picked by title and description, and have not been watched.
 
 **Known only from search summaries**, because the sites refuse automated readers: JustinGuitar on the D, A and F chords and on strumming, and Fender, Heartwood Guitar and MusicRadar on strumming. Nothing in the lessons rests on these alone.
 
