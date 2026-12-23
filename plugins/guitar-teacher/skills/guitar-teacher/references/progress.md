@@ -11,7 +11,7 @@ Use the first of these that works. Never tell the learner that something was sav
 
 **B. A file on their computer (Claude Code).** `python3 <skill folder>/scripts/progress.py show`. It keeps `~/.guitar-teacher/progress.json`, outside any project. Run it with `--help` for the commands. Never save progress inside the skill folder or a repository.
 
-**C. A progress code (works anywhere).** The learner taps **Practice → Copy progress code** in the lesson page and pastes it into the chat. At the end you give an updated code in a code block for them to keep, or to paste into **Practice → Import**. If a new chat starts with no code and no tool, ask the level question. If they say they have studied before, ask for the code first.
+**C. A progress code (works anywhere).** The learner taps **Lessons → Move or erase my progress → Copy progress code** in the lesson page and pastes it into the chat. At the end you give an updated code in a code block for them to keep, or to paste into **Lessons → Move or erase my progress → Bring it in**. If a new chat starts with no code and no tool, ask the level question. If they say they have studied before, ask for the code first.
 
 If this app has memory, you may also remember the level and what comes next. Do not rely on it for dates and tempos.
 
@@ -29,7 +29,9 @@ One JSON object. In a code it follows the words `GUITAR-PROGRESS`.
 ```
 
 - `level`: `never`, `beginner`, `intermediate` or `advanced`.
-- `units`: lessons finished on the lesson page (n1 to n4, b1 to b5, i1 to i5, a1 to a5). The page offers the first unfinished one at their level. Leave this part alone unless they ask to repeat or skip a lesson.
+- `units`: lessons finished on the lesson page (n1 to n6, b1 to b6, i1 to i7, a1 to a6). The page offers the first unfinished one at their level. Leave this part alone unless they ask to repeat or skip a lesson.
+- `pos`: the lesson and step they are in the middle of (`unit`, `step`, `at`). Leave it alone.
+- `prefs.voice` and `prefs.mic`: their choice about reading aloud and listening.
 - Skill ids are lowercase words joined with hyphens. `count` holds changes per minute. `hard` is what gave trouble.
 - `at`, `levelAt`, `prefsAt`, `nextAt` are the time of the change in milliseconds. **Update them whenever you change that part**, because the newest wins when two copies meet.
 - Dates are the learner's local date.

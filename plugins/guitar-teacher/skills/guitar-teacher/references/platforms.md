@@ -1,6 +1,6 @@
 # Opening the lesson page, and what works where
 
-`assets/guitar-studio.html` is one page that leads the whole course. It asks the level, tunes the guitar, shows each new thing, listens, says what it heard, and speeds up, slows down or moves on. It also holds separate practice tools behind a small link. **Send people to the lesson, not to the tools.**
+`assets/guitar-studio.html` is one chat with a guitar teacher. It asks the level, explains a small step, shows a picture, plays it, asks the learner to try, listens, and says what it heard. The learner answers with buttons or types anything, at any time. The tuner and the metronome open inside the conversation. The page remembers the exact step, also after a reload. Typed questions are answered by Claude, so they need the page to be open on claude.ai or in the app. A plain copy of the file answers only common questions.
 
 It hears single notes, each string of a chord, which chord of a song was strummed, and whether strums land on the beat. It cannot see hands, hear tone quality or judge style. It can mishear, so the learner can always press "I played it right".
 
@@ -15,7 +15,7 @@ Take the first row that fits.
 | Claude Code running on their own computer | Run `python3 <skill folder>/scripts/studio.py` **in the background** (it keeps running), or give them the command. It opens `http://localhost:8765/guitar-studio.html`, and the microphone works there. In a cloud session they cannot reach that address, so send them the file instead. |
 | None of these | Teach without it. Count aloud, tap a foot, and use the text diagrams in `music.md`. |
 
-The page opens on the lesson. Only when someone asks for one tool, add `#tuner`, `#metronome`, `#chords`, `#notes`, `#ear` or `#practice` to the link. `#level-beginner` (or never, intermediate, advanced) sets the level.
+The **Tuner** and **Lessons** buttons are at the top. Lessons also holds the level, left-handed pictures, reading aloud, the microphone, and copying or erasing progress.
 
 ## What works where
 
@@ -26,6 +26,7 @@ Checked against Claude's documentation in December 2026. Apps change, so trust w
 | Lessons in chat | Yes | Yes | Yes, once the skill is added on the web | Yes |
 | Lesson page that listens | Yes, after allowing the microphone | Not in every part of the app | **No**: it asks how it went instead | Yes |
 | Sound, metronome, ear quiz | Yes | Yes | Expected | Yes |
+| Typed questions answered by Claude on the page | On the published page | On the published page | Expected on the published page | No, common questions only |
 | Tuning by reference tone | Yes | Yes | Expected | Yes |
 | Progress follows you | On the published page | On the published page | On the published page | In that browser. Use the code to move it. |
 
@@ -33,4 +34,4 @@ Checked against Claude's documentation in December 2026. Apps change, so trust w
 
 **No sound on an iPhone?** Turn silent mode off, turn the volume up, and tap the button again.
 
-**Nothing saved?** The Practice page says in plain words where progress is kept. If it says "this browser only", use the progress code.
+**Nothing saved?** **Lessons**, at the bottom, says in plain words where progress is kept. If it says "this browser only", use the progress code.

@@ -6,7 +6,7 @@
     {
       "name": "guitar-teacher",
       "source": "./plugins/guitar-teacher",
-      "description": "A guitar teacher that leads the whole course: it shows, listens to you play, corrects, and moves you up."
+      "description": "A guitar teacher you chat with: it explains step by step, answers questions, tunes your guitar, listens to you play, and moves you up."
     }
   ]
 }

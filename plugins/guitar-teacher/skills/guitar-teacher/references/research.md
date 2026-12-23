@@ -98,3 +98,22 @@ All open at `https://pmc.ncbi.nlm.nih.gov/articles/` followed by the ID.
 40. Commentary comparing two growth-mindset meta-analyses, 2023. PMC10495100
 
 **Not opened, so not relied on directly:** Macnamara et al. 2014 (deliberate practice), Rowland 2014 (testing effect), Chua et al. 2021 and McKay et al. 2024 (external focus), McKay et al. 2022 (feedback frequency), Pan & Rickard 2015 (sleep), Toth et al. 2020 (mental practice), Wong et al. 2021 (interval interleaving), and a 2025 preprint on playing problems in guitarists. Where a table row quotes one of these, it quotes the opened paper that describes it.
+
+## Guides and books behind the lessons on the page
+
+The table above says how to practise. The lessons also needed the craft itself: how to hold, press, strum and change. That came from these.
+
+**Old methods, passages read in scans on archive.org (public domain):**
+- Matteo Carcassi, *New and Improved Method for the Guitar*, 1853 edition: https://archive.org/details/newimprovedmeth00carc. Curved fingers that drop like little hammers, press close to the fret, thumb behind the neck for the barre, place the whole chord before breaking it up.
+- *A Complete Method for the Guitar*, 1858: https://archive.org/details/completemethodfo00fede. Play very slowly, count four aloud, think of the distance before you move, practise the hard bars instead of the whole piece.
+- Justin Holland, *Comprehensive Method for the Guitar*, 1874: https://archive.org/details/hollandscomprehe00holl.
+- William Foden, *Grand Method for Guitar*, book 1, 1920: https://archive.org/details/fodens-grand-method-for-guitar-book-1.
+
+**Present-day guides, read in full:**
+- Wikibooks, *Guitar* (the basics, open and barre chords, strumming, picking, slurs, bending, rhythm, scales, tablature): https://en.wikibooks.org/wiki/Guitar
+- Acoustic Guitar magazine, blues soloing basics: https://acousticguitar.com/blues-soloing-basics-learn-to-improvise-on-the-12-bar-minor-pentatonic-scale/
+- Berklee Online, voice leading for guitar: https://online.berklee.edu/takenote/voice-leading-for-guitar/
+
+**Known only from search summaries**, because the sites refuse automated readers: JustinGuitar on the D, A and F chords and on strumming, and Fender, Heartwood Guitar and MusicRadar on strumming. Nothing in the lessons rests on these alone.
+
+The lessons are in our own words. No text, tab or lyrics were copied. No guitar teacher has checked them.

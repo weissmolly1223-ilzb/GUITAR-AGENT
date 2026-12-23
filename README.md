@@ -1,10 +1,8 @@
 # Guitar Teacher for Claude
 
-A guitar teacher that leads. It asks one question, how much you already play, and then runs the lesson: it tunes you up, shows you one new thing, **listens through the microphone while you play**, tells you what it heard, and speeds up, slows down or moves on. Nineteen lessons climb from first sounds to improvising and performing. When you finish a level, it tests you on the next one.
+A guitar teacher in the form of a chat. It asks one question, how much you already play, and then teaches: it explains one small step, shows a picture, plays it for you, asks you to try, **listens through the microphone**, and tells you what it heard and how to fix it.
 
-You press Start and keep your hands on the guitar. It can speak aloud. There are only four buttons: Pause, Next, It hurts, and More.
-
-It remembers what was clean, how fast, and what was hard, and brings things back on later days. A tuner, metronome, chord and scale diagrams, and ear and fretboard trainers sit behind one link for when you want them.
+You answer with buttons, or type any question whenever you like. The tuner opens inside the conversation. Twenty-five lessons go from holding the guitar to improvising and performing. It remembers the exact step you were on, and brings hard things back on later days.
 
 ## Install
 
@@ -38,25 +36,27 @@ Open `plugins/guitar-teacher/skills/guitar-teacher/assets/guitar-studio.html` in
 
 ## What to know
 
-- The lesson page hears notes, strings, chords and timing. It cannot see your hands or judge your tone, and it can mishear. Press "I played it right" when it does.
+- The page hears notes, strings, chords and timing. It cannot see your hands or judge your tone, and it can mishear. Press "I played it right" when it does.
 - In a plain chat Claude cannot hear you, so it asks what you heard.
 - Stop if anything hurts, tingles or goes numb.
 - The microphone does not work inside the Claude phone apps. Open the page in the phone's browser. Without a microphone the lesson still runs, and asks how it went.
+- Typed questions are answered by Claude when the page is open on claude.ai or in the Claude app. A plain copy of the file can answer only common questions.
 - Your progress is never stored in this repository. It stays in your own Claude page, in your browser, or in `~/.guitar-teacher` on your computer.
 - All music here is original or in the public domain.
 
 ## How it was made
 
-The teaching rules come from 40 published sources, listed in [research.md](plugins/guitar-teacher/skills/guitar-teacher/references/research.md) with a rating for how strong each finding is and whether it was tested on music.
+The teaching rules come from 40 published sources, listed in [research.md](plugins/guitar-teacher/skills/guitar-teacher/references/research.md) with a rating for how strong each finding is and whether it was tested on music. The lessons on holding, pressing, strumming and changing chords follow old guitar methods in the public domain and present-day guides, listed in the same file.
+
+The page is put together from the files in `app/`. After a change there, run `python3 tools/build_page.py`.
 
 ## Tests
 
 ```
 node --test tests/core.test.js tests/skill.test.js tests/course.test.js
-node tests/browser.test.js
-node tests/lesson.test.js
+node tests/chat.test.js
 ```
 
-The first checks the music, the course and the listening, using a synthetic guitar. The others need Playwright: one tries every tool at phone and desktop sizes, and one has a made-up student play whole lessons into the microphone.
+The first checks the music, the course and the listening, using a synthetic guitar. The last one needs Playwright: a made-up student plays every lesson into the microphone, types questions, presses buttons at random, and breaks things on purpose. `ONLY=first,claude` runs only those parts.
 
 MIT license.

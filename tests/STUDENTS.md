@@ -1,8 +1,8 @@
 # Lessons with made-up students
 
-## The lesson page (version 2)
+## The chat page (version 3)
 
-`lesson.test.js` has a program play a synthetic guitar into the page's microphone. It checks whole lessons for someone who plays well, struggles, overrates or underrates themselves, finishes a level, has no microphone, or reports pain. A synthetic guitar is cleaner than a real one in a real room, so real mishearing rates are unknown.
+`chat.test.js` has a program play a synthetic guitar into the page's microphone. It plays all 25 lessons, and also plays someone who struggles, overrates themselves, says nothing, has no microphone, reports pain, types questions in the middle of a try, or presses buttons at random. Claude's answers are made up in these tests. A synthetic guitar is cleaner than a real one in a real room, so real mishearing rates are unknown.
 
 ## Lessons in chat (version 1)
 

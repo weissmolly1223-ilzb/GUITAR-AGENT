@@ -75,3 +75,35 @@ There is no finish line. At the end of 3.5, set the next project with them.
 - Let them choose between two strands whenever both are equally due.
 - When they mention a song or player they love, find the technique in it and move that unit up. Teach it with original material.
 - Match pace to results, not the calendar. See the jump test in `level-check.md`.
+
+## The 25 lessons on the page
+
+The lesson page has its own order, written out in full. When someone comes from the page, use these names. The units above are for lessons in chat.
+
+| Lesson | Title | About |
+|---|---|---|
+| n1 | Meet your guitar | Holding it, string names, first sounds |
+| n2 | Press a clean note | A fretted note that rings, first tune |
+| n3 | Your first chord | E minor, checking each string |
+| n4 | Strumming and the beat | Loose forearm swing, counting |
+| n5 | Changing chords | A minor, a leader finger, one-minute changes |
+| n6 | A real tune | Ode to Joy in small pieces |
+| b1 | Bright chords | E, A and D major |
+| b2 | Down and up | A moving hand that misses on purpose |
+| b3 | G, C and D | One family of chords |
+| b4 | The blues | Twelve bars |
+| b5 | Melody and the major scale | Where tunes come from |
+| b6 | Your own solo | Five notes over a backing, small F |
+| i1 | The barre | F, in small steps |
+| i2 | One shape, twelve chords | Moving the barre, B minor |
+| i3 | Lead guitar | One scale shape, phrases with space |
+| i4 | Make it sing | Hammer-ons, pull-offs, slides, bends, vibrato |
+| i5 | Any key | Chord numbers |
+| i6 | Fingerstyle | Bass and melody together |
+| i7 | The whole neck | Joining two shapes |
+| a1 | Voice leading | Small chords that move by a step |
+| a2 | Comping | Rhythm behind someone else |
+| a3 | Lines through changes | Aiming at chord tones |
+| a4 | Colour | Dorian, ninths and thirteenths |
+| a5 | Speed with ease | Climbing and bursts |
+| a6 | Performance | One take, no stops |
