@@ -1,0 +1,6 @@
+dist/
+__pycache__/
+progress.json
+guitar-progress*.json
+node_modules/
+.DS_Store

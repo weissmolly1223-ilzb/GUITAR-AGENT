@@ -1,0 +1,8 @@
+{
+  "name": "guitar-teacher",
+  "version": "1.0.0",
+  "description": "Guitar lessons that adapt to your level, with spaced review and interactive practice tools.",
+  "author": { "name": "weissmolly1223-ilzb" },
+  "license": "MIT",
+  "keywords": ["guitar", "music", "teaching", "practice"]
+}
