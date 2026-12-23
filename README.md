@@ -26,6 +26,12 @@ While this repository is private, the computer must already be signed in to a Gi
 
 Then say **"Teach me guitar"**.
 
+To have chats send you straight to your own private teacher page, build the zip with its link: `python3 tools/build_zip.py --page YOUR_LINK`. The link goes only into the zip, never into the repository.
+
+### As its own app on a computer
+
+Open your teacher page in the Claude desktop app and press **Install as an app**.
+
 ### Only the lesson page
 
 Open `plugins/guitar-teacher/skills/guitar-teacher/assets/guitar-studio.html` in a browser. If it cannot use the microphone there, run `python3 plugins/guitar-teacher/skills/guitar-teacher/scripts/studio.py`.

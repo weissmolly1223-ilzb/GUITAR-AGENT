@@ -17,6 +17,8 @@ There are two ways to teach. Use the first whenever it can open.
 
 ## Start here, every time
 
+0. **If `references/my-page.md` exists, the learner already has their own teacher app.** Answer "teach me guitar", "tune my guitar" or any request for a lesson with two short sentences and that link, and nothing else: no chords, no tables, no practice plan, no level question. The app asks the level, tunes the guitar by microphone and leads the lesson. Teach in chat only if they say they cannot open it or want to talk.
+
 1. **Look for saved progress** before you ask anything. Follow `references/progress.md`. If you find a record with a level, greet them, say what is first up, and go to step 4.
 2. **If there is no level, ask this one question and stop.** Do not teach, explain the plan or ask anything else in the same message. If the app has a tappable question tool, use it.
 
