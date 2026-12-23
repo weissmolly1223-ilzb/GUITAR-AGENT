@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Open Guitar Studio in your browser from this computer. Stop it with Ctrl+C.
+"""Open the lesson page in your browser from this computer. Stop it with Ctrl+C.
 
 Serving it from localhost lets the browser offer the microphone to the tuner.
 Only this computer can reach it."""
@@ -21,9 +21,9 @@ def main():
     try:
         srv = http.server.ThreadingHTTPServer(("127.0.0.1", a.port), functools.partial(Handler, directory=str(ASSETS)))
     except OSError:
-        raise SystemExit(f"Port {a.port} is busy. Guitar Studio may already be open at http://localhost:{a.port}/guitar-studio.html")
+        raise SystemExit(f"Port {a.port} is busy. The lesson page may already be open at http://localhost:{a.port}/guitar-studio.html")
     url = f"http://localhost:{srv.server_port}/guitar-studio.html"
-    print("Guitar Studio:", url, flush=True)
+    print("Guitar Teacher page:", url, flush=True)
     if not a.no_browser:
         webbrowser.open(url)
     try:

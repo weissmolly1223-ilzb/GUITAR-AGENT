@@ -6,7 +6,7 @@
     {
       "name": "guitar-teacher",
       "source": "./plugins/guitar-teacher",
-      "description": "Guitar lessons that adapt to your level, with spaced review and interactive practice tools."
+      "description": "A guitar teacher that leads the whole course: it shows, listens to you play, corrects, and moves you up."
     }
   ]
 }

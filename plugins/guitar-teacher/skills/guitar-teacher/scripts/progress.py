@@ -7,7 +7,7 @@
   review NAME clean|shaky|lost [--bpm N] [--hard TEXT]
   session MINUTES [--win T] [--hard T] [--next T]
   prefs [--goals T] [--likes T] [--left yes|no]
-  export                        print a progress code for Guitar Studio
+  export                        print a progress code for the lesson page
   import FILE|-                 combine a progress code or file with this record
 """
 import argparse, datetime as dt, json, os, pathlib, re, sys, tempfile, time
@@ -24,7 +24,7 @@ def path():
 
 
 def blank():
-    return dict(v=1, level=None, levelAt=0, resetAt=0, skills={}, sessions={}, prefs={"left": False}, prefsAt=0, next="", nextAt=0)
+    return dict(v=1, level=None, levelAt=0, resetAt=0, skills={}, sessions={}, units={}, prefs={"left": False}, prefsAt=0, next="", nextAt=0)
 
 
 def load():
@@ -61,7 +61,7 @@ def merge(a, b):
     n = max((a, b), key=lambda x: x["nextAt"])
     if live(n["nextAt"]):
         r["next"], r["nextAt"] = n["next"], n["nextAt"]
-    for part in ("skills", "sessions"):
+    for part in ("skills", "sessions", "units"):
         for x in (a, b):
             for k, v in x[part].items():
                 if live(v.get("at", 0)) and (k not in r[part] or v.get("at", 0) > r[part][k].get("at", 0)):

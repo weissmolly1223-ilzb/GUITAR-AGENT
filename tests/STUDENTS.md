@@ -1,5 +1,11 @@
 # Lessons with made-up students
 
+## The lesson page (version 2)
+
+`lesson.test.js` has a program play a synthetic guitar into the page's microphone. It checks whole lessons for someone who plays well, struggles, overrates or underrates themselves, finishes a level, has no microphone, or reports pain. A synthetic guitar is cleaner than a real one in a real room, so real mishearing rates are unknown.
+
+## Lessons in chat (version 1)
+
 December 2026. Claude ran the skill in Claude Code, and a second Claude played the student from a hidden description of what they could really do. These are test runs with made-up people, not evidence that real learners improve.
 
 | Student | Said | Really | First lesson |

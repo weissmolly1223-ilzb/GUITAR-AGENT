@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Guitar Studio</title>
-<meta name="claude:search" content="A set of guitar practice tools on one page: metronome with a tempo ladder, fretboard note trainer, chord and scale diagrams that play sound, ear training quiz, microphone tuner with reference tones, and a practice timer with a progress and review log. The learner picks one of four levels and every tool adjusts. Red header, dark wooden fretboard. Also called a guitar practice app or guitar trainer.">
+<title>Guitar Teacher</title>
+<meta name="claude:search" content="A guitar teacher that leads a whole course from never played to advanced. It asks your level, tunes you up, shows each new thing, listens through the microphone while you play, tells you what it heard, and moves on or slows down. Also has a metronome, tuner, chord and scale diagrams, fretboard and ear trainers and a progress log. Red header, dark wooden fretboard. Also called a guitar course, guitar lessons or guitar practice app.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
 <style>
@@ -73,6 +73,21 @@ ul.list li{padding:12px 0;border-top:1px solid var(--line)}
 .lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:12px}
 .lv button{text-align:left;padding:14px}.lv b{display:block;font-size:18px}.lv span{font-weight:400;font-size:15px}
 .phases{display:flex;gap:3px;margin:12px 0}.phases i{height:12px;background:var(--line);border-radius:3px;font-size:0}.phases i.done{background:var(--mintink)}.phases i.now{background:var(--redink)}
+.huge{font-size:22px;min-height:68px;padding:14px 34px;border-radius:14px;width:min(100%,420px)}
+.path{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}.path>li{color:var(--soft)}.path>li.cur{color:var(--ink)}.path ol{padding-left:20px;margin:6px 0}.path li li{padding:4px 0}.path .now{font-weight:700;color:var(--redink)}.path span{color:var(--mintink);font-weight:500}
+.tparts{display:flex;gap:4px;margin:8px 0 22px}.tparts i{flex:1;height:8px;border-radius:4px;background:var(--line)}.tparts .done{background:var(--mintink)}.tparts .now{background:var(--redink)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+#tstate{display:inline-block;padding:6px 14px;border-radius:8px;background:var(--line);font-weight:500}#tstate[data-k=you]{background:var(--mint);color:var(--mintink)}#tstate[data-k=count],#tstate[data-k=play]{background:var(--ink);color:var(--bg)}
+#tsay{font-size:clamp(22px,5.4vw,32px);line-height:1.3;font-weight:500;margin:14px 0 4px;min-height:3.9em;text-wrap:pretty}
+.cnt{font-size:52px;line-height:1;min-width:0}.dots .on{background:var(--redink)}#tdots i{width:26px;height:26px}
+.seq{display:flex;flex-wrap:wrap;gap:6px}.seq i{font-style:normal;font-weight:700;min-width:48px;padding:4px 6px;text-align:center;border-radius:8px;background:var(--line)}.seq small{display:block;font-weight:400;font-size:12px}.seq .got{background:var(--mint);color:var(--mintink)}.seq .now{outline:3px solid var(--redink)}
+.chart{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}.chart i{font-style:normal;font-weight:700;text-align:center;padding:10px 2px;border-radius:8px;background:var(--line)}.chart .now{background:var(--red);color:#fff}
+.shapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.shapes div{padding:6px;border-radius:10px;text-align:center}.shapes .now{background:var(--mint);color:var(--mintink)}
+.rec{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--redink);margin-right:6px}
+.ctl{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);margin-top:24px}.ctl>button{padding:8px 2px}#menu{grid-column:1/-1;display:grid;gap:8px}#menu button{text-align:left}
+.top .sw{color:#fff;font-weight:500;padding:10px 0;min-height:44px}
+body.inlesson nav{display:none}body.inlesson header{padding-bottom:12px}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr);gap:16px}body.inlesson main{padding-bottom:20px}#tfig svg{max-width:250px!important}#tfig .neck svg{max-width:none!important}body.running .top label{display:none}body.running header{padding-top:8px;padding-bottom:8px}body.running h1{font-size:20px}body.running main{padding-top:12px}.shapes{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}#tsay{min-height:2.6em}}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr);gap:26px}
 nav{position:fixed;z-index:5;left:0;right:0;bottom:0;margin:0;background:var(--red);padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))}
 nav a{border-radius:8px;font-size:14px}header{padding-bottom:12px}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}.chips button{flex:none}main{padding-bottom:110px;padding-top:18px}}
@@ -81,14 +96,39 @@ nav a{border-radius:8px;font-size:14px}header{padding-bottom:12px}.chips{flex-wr
 </head>
 <body>
 <header>
- <div class="top"><h1>Guitar Studio</h1>
-  <label for="level">Level <select id="level"><option value="never">Never played</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label></div>
- <nav aria-label="Tools"><a href="#metronome">Beat</a><a href="#notes">Notes</a><a href="#chords">Chords</a><a href="#ear">Ear</a><a href="#tuner">Tune</a><a href="#practice">Practice</a></nav>
+ <div class="top"><h1>Guitar Teacher</h1>
+  <a class="sw" id="sw" href="#metronome">Practice tools</a><label for="level">Level <select id="level"><option value="never">Never played</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label></div>
+ <nav aria-label="Practice tools"><a href="#metronome">Beat</a><a href="#notes">Notes</a><a href="#chords">Chords</a><a href="#ear">Ear</a><a href="#tuner">Tune</a><a href="#practice">Practice</a></nav>
 </header>
 <main>
-<div id="first" class="mint" hidden style="margin-bottom:26px"><h2>What is your skill level?</h2><p>Every tool sets itself up from your answer. You can change it at any time.</p><div class="lv" id="lv"></div></div>
+<div id="first" class="mint" hidden style="margin-bottom:26px"><h2>What is your skill level?</h2><p>Pick one and your first lesson starts. I will check it as you play, and you can change it at any time.</p><div class="lv" id="lv"></div></div>
 
-<section id="v-metronome"><h2>Metronome</h2>
+<section id="v-lesson">
+ <div id="lhome" hidden>
+  <p class="soft" id="hl" style="margin:0"></p><h2 id="ht" style="font-size:clamp(34px,8vw,56px)"></h2><p id="hw" style="font-size:19px"></p><p class="soft" id="hn"></p>
+  <button class="go huge" id="lgo">Start the lesson</button>
+  <p style="margin-top:14px">Get your guitar and sit close to this device. I use the microphone to hear you play. The sound stays on this device and is not recorded.</p>
+  <div class="row"><label class="chk" for="hv"><input type="checkbox" id="hv">Speak to me aloud</label><button id="lquiet">Start without the microphone</button></div>
+  <h3 style="margin-top:34px">Your course</h3><ul id="path" class="path"></ul>
+ </div>
+ <div id="lrun" hidden>
+  <div class="row" style="margin:0;justify-content:space-between"><b id="tpart"></b><span class="soft" id="miclive" hidden><i class="rec"></i>Microphone on</span></div>
+  <div class="tparts" id="tparts" aria-hidden="true"></div>
+  <div class="stage"><div>
+   <div id="tstate" data-k="talk"></div>
+   <p id="tsay" aria-live="polite"></p>
+   <div class="row" style="min-height:58px"><b id="tcount" class="cnt"></b><div class="dots" id="tdots" style="margin:0" aria-hidden="true"></div></div>
+   <div class="bar" id="meter" aria-hidden="true"><i style="width:0"></i></div>
+   <div class="row" id="tbtns"></div>
+   <div id="lend" class="mint" hidden><p id="lendt"></p><div class="row"><button class="go" id="enough">Done for today</button><span id="more"><button id="again">Keep going</button></span></div></div>
+  </div><div id="tfig"></div></div>
+  <div id="askbox" class="mint" hidden><form id="askf"><label class="fld" for="askq" style="color:inherit">Ask your teacher<input id="askq" maxlength="300" autocomplete="off"></label><div class="row"><button class="go">Ask</button><button type="button" id="askx">Back to the lesson</button></div></form><p id="aska" aria-live="polite"></p></div>
+  <div class="ctl" id="ctl"><div id="menu" hidden><button id="mask" hidden>Ask a question</button><button id="mslow">Slower, please</button><button id="mmove">Move on from this one</button><button id="mend">End the lesson</button></div>
+   <button id="tpause">Pause</button><button id="tnext">Next</button><button id="hurt">It hurts</button><button id="tmore">More</button></div>
+ </div>
+</section>
+
+<section id="v-metronome" hidden><h2>Metronome</h2>
  <div class="two"><div>
   <div class="big" id="bpm" aria-live="off">60</div><div class="soft">beats per minute</div>
   <div class="dots" id="dots" aria-hidden="true"></div>
@@ -199,7 +239,7 @@ const CHORDS=[
 C('E','m','0 2 2 0 0 0','0 2 3 0 0 0',0),C('E','m7','0 2 0 0 0 0','0 2 0 0 0 0',0),C('G','maj','x x 0 0 0 3','0 0 0 0 0 3',0,'(small)'),C('C','maj','x x x 0 1 0','0 0 0 0 1 0',0,'(small)'),C('A','sus2','x 0 2 2 0 0','0 0 1 2 0 0',0),C('A','m','x 0 2 2 1 0','0 0 2 3 1 0',0),
 C('E','maj','0 2 2 1 0 0','0 2 3 1 0 0',1),C('A','maj','x 0 2 2 2 0','0 0 1 2 3 0',1),C('D','maj','x x 0 2 3 2','0 0 0 1 3 2',1),C('D','m','x x 0 2 3 1','0 0 0 2 3 1',1),C('G','maj','3 2 0 0 0 3','2 1 0 0 0 3',1),C('C','maj','x 3 2 0 1 0','0 3 2 0 1 0',1),C('E','7','0 2 0 1 0 0','0 2 0 1 0 0',1),C('A','7','x 0 2 0 2 0','0 0 2 0 3 0',1),C('D','7','x x 0 2 1 2','0 0 0 2 1 3',1),C('G','7','3 2 0 0 0 1','3 2 0 0 0 1',1),C('B','7','x 2 1 2 0 2','0 2 1 3 0 4',1),C('F','maj7','x x 3 2 1 0','0 0 3 2 1 0',1),C('C','add9','x 3 2 0 3 0','0 2 1 0 3 0',1),C('D','sus4','x x 0 2 3 3','0 0 0 1 3 4',1),
 C('F','maj','1 3 3 2 1 1','1 3 4 2 1 1',2),C('B','m','x 2 4 4 3 2','0 1 3 4 2 1',2),C('B♭','maj','x 1 3 3 3 1','0 1 2 3 4 1',2),C('F♯','m','2 4 4 2 2 2','1 3 4 1 1 1',2),C('C♯','m','x 4 6 6 5 4','0 1 3 4 2 1',2),C('G','m','3 5 5 3 3 3','1 3 4 1 1 1',2),C('B','maj','x 2 4 4 4 2','0 1 2 3 4 1',2),C('A','m7','x 0 2 0 1 0','0 0 2 0 1 0',2),C('D','m7','x x 0 2 1 1','0 0 0 2 1 1',2),C('C','maj7','x 3 2 0 0 0','0 3 2 0 0 0',2),C('G','maj7','3 2 0 0 0 2','3 1 0 0 0 2',2),C('D','maj7','x x 0 2 2 2','0 0 0 1 2 3',2),C('E','5','0 2 2 x x x','0 1 2 0 0 0',2),C('A','5','x 0 2 2 x x','0 0 1 2 0 0',2),
-C('G','7','3 x 3 4 3 x','2 0 3 4 1 0',3,'(shell)'),C('G','maj7','3 x 4 4 3 x','2 0 3 4 1 0',3,'(shell)'),C('G','m7','3 x 3 3 3 x','2 0 3 3 3 0',3),C('C','m7','x 3 5 3 4 3','0 1 3 1 2 1',3),C('C','7','x 3 5 3 5 3','0 1 3 1 4 1',3),C('C','maj7','x 3 5 4 5 3','0 1 3 2 4 1',3,'(barre)'),C('C','m7b5','x 3 4 3 4 x','0 1 3 2 4 0',3),C('F♯','m7b5','2 x 2 2 1 x','2 0 3 4 1 0',3),C('D','dim7','x x 0 1 0 1','0 0 0 1 0 2',3),C('C','9','x 3 2 3 3 3','0 2 1 3 3 3',3),C('G','13','3 x 3 4 5 x','1 0 2 3 4 0',3),C('E','7#9','0 7 6 7 8 x','0 2 1 3 4 0',3)];
+C('G','7','3 x 3 4 3 x','2 0 3 4 1 0',3,'(shell)'),C('G','maj7','3 x 4 4 3 x','2 0 3 4 1 0',3,'(shell)'),C('G','m7','3 x 3 3 3 x','2 0 3 3 3 0',3),C('C','m7','x 3 5 3 4 3','0 1 3 1 2 1',3),C('C','7','x 3 5 3 5 3','0 1 3 1 4 1',3),C('C','maj7','x 3 5 4 5 3','0 1 3 2 4 1',3,'(barre)'),C('D','m7','x 5 7 5 6 5','0 1 3 1 2 1',3,'(barre)'),C('F','7','1 3 1 2 1 1','1 3 1 2 1 1',3),C('B♭','maj7','x 1 3 2 3 1','0 1 3 2 4 1',3),C('C','m7b5','x 3 4 3 4 x','0 1 3 2 4 0',3),C('F♯','m7b5','2 x 2 2 1 x','2 0 3 4 1 0',3),C('D','dim7','x x 0 1 0 1','0 0 0 1 0 2',3),C('C','9','x 3 2 3 3 3','0 2 1 3 3 3',3),C('G','13','3 x 3 4 5 x','1 0 2 3 4 0',3),C('E','7#9','0 7 6 7 8 x','0 2 1 3 4 0',3)];
 const SCALES={minpent:['Minor pentatonic','1 ♭3 4 5 ♭7',0],majpent:['Major pentatonic','1 2 3 5 6',1],major:['Major','1 2 3 4 5 6 7',1],blues:['Blues','1 ♭3 4 ♭5 5 ♭7',2],minor:['Natural minor','1 2 ♭3 4 5 ♭6 ♭7',2],dorian:['Dorian','1 2 ♭3 4 5 6 ♭7',3],mixo:['Mixolydian','1 2 3 4 5 6 ♭7',3],lydian:['Lydian','1 2 3 ♯4 5 6 7',3],phryg:['Phrygian','1 ♭2 ♭3 4 5 ♭6 ♭7',3],harm:['Harmonic minor','1 2 ♭3 4 5 ♭6 7',3],mel:['Melodic minor','1 2 ♭3 4 5 6 7',3]};
 const INTERVALS={1:'Minor 2nd',2:'Major 2nd',3:'Minor 3rd',4:'Major 3rd',5:'Perfect 4th',6:'Tritone',7:'Perfect 5th',8:'Minor 6th',9:'Major 6th',10:'Minor 7th',11:'Major 7th',12:'Octave'};
 const PROG={'I–IV':[0,5],'I–V':[0,7],'I–vi':[0,-9],'I–V–vi–IV':[0,7,-9,5],'I–vi–IV–V':[0,-9,5,7],'ii–V–I':[-2,7,0],'I–IV–V–I':[0,5,7,0]}; // negative = minor chord
@@ -212,7 +252,7 @@ const PHASES=['Warm up','Review','One new thing','Play music','Look back'];
 const REVIEW=[1,2,4,7,14,30];
 const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const plus=(s,n)=>{const[y,m,d]=s.split('-').map(Number);return day(new Date(y,m-1,d+n,12))};
-const blank=()=>({v:1,level:null,levelAt:0,resetAt:0,skills:{},sessions:{},prefs:{left:false},prefsAt:0,next:'',nextAt:0});
+const blank=()=>({v:1,level:null,levelAt:0,resetAt:0,skills:{},sessions:{},units:{},prefs:{left:false},prefsAt:0,next:'',nextAt:0});
 const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'skill';
 const review=(sk,result,today,at)=>{const box=result==='pass'?Math.min(sk.box+1,REVIEW.length-1):result==='shaky'?sk.box:Math.max(0,sk.box-2);return{...sk,box,last:today,due:plus(today,REVIEW[box]),at}};
 const newSkill=(name,today,at,extra={})=>({name,box:0,last:today,due:plus(today,1),at,...extra});
@@ -221,11 +261,14 @@ const str=(x,n)=>typeof x==='string'?x.slice(0,n):'',num=(x,a,b)=>Number.isFinit
 const clean=o=>{const r=blank();if(!o||typeof o!=='object')return r;r.level=LEVELS.includes(o.level)?o.level:null;for(const k of['levelAt','resetAt','prefsAt','nextAt'])r[k]=num(o[k],0,9e15)||0;r.next=str(o.next,200);
  if(o.prefs&&typeof o.prefs==='object'){r.prefs.left=!!o.prefs.left;for(const k of['goals','likes'])if(typeof o.prefs[k]==='string')r.prefs[k]=str(o.prefs[k],300)}
  for(const[k,s]of Object.entries(o.skills||{}).slice(0,300)){if(!s||typeof s!=='object')continue;const t=day(),e={name:str(s.name,60)||k.slice(0,60),box:Math.round(num(s.box,0,5)||0),last:isDay(s.last)?s.last:t,due:isDay(s.due)?s.due:t,at:num(s.at,0,9e15)||0};for(const f of['bpm','goal','count']){const n=num(s[f],0,400);if(n!==null)e[f]=n}if(s.hard)e.hard=str(s.hard,200);if(s.gone)e.gone=true;r.skills[slug(k)]=e}
+ for(const[k,u]of Object.entries(o.units||{}).slice(0,100))if(u&&num(u.at,1,9e15))r.units[slug(k)]={at:num(u.at,1,9e15)};
+ if(o.prefs&&typeof o.prefs==='object'&&o.prefs.voice===false)r.prefs.voice=false;
  for(const[k,s]of Object.entries(o.sessions||{}).slice(-1000)){if(!s||!isDay(s.date))continue;r.sessions[slug(k)]={date:s.date,min:num(s.min,0,600)||0,win:str(s.win,200),hard:str(s.hard,200),at:num(s.at,0,9e15)||0}}
  return r};
 const merge=(a,b)=>{a=clean(a);b=clean(b);const r=blank();r.resetAt=Math.max(a.resetAt,b.resetAt);const live=x=>x.at>r.resetAt||(!r.resetAt);
  const L=[a,b].filter(x=>x.level&&(x.levelAt>r.resetAt||!r.resetAt)).sort((x,y)=>y.levelAt-x.levelAt)[0];if(L){r.level=L.level;r.levelAt=L.levelAt}
  const P=a.prefsAt>=b.prefsAt?a:b;r.prefs=P.prefs;r.prefsAt=P.prefsAt;const N=a.nextAt>=b.nextAt?a:b;if(N.nextAt>r.resetAt||!r.resetAt){r.next=N.next;r.nextAt=N.nextAt}
+ for(const x of[a,b])for(const[k,u]of Object.entries(x.units))if(live(u)&&(!r.units[k]||u.at>r.units[k].at))r.units[k]=u;
  for(const x of[a,b]){for(const[k,s]of Object.entries(x.skills))if(live(s)&&(!r.skills[k]||s.at>r.skills[k].at))r.skills[k]=s;for(const[k,s]of Object.entries(x.sessions))if(live(s)&&(!r.sessions[k]||s.at>r.sessions[k].at))r.sessions[k]=s}return r};
 const toCode=st=>'GUITAR-PROGRESS '+JSON.stringify(st);
 const fromCode=t=>{const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw Error('no code');const o=JSON.parse(t.slice(a,b+1));if(o.v!==1||typeof o.skills!=='object')throw Error('not progress');return clean(o)};
@@ -242,6 +285,138 @@ const nearest=(f,a4=440)=>{let b=0,c=1e9;OPEN.forEach((m,i)=>{const x=1200*Math.
 const scaleNotes=(root,type,from,to)=>{const ds=SCALES[type][1].split(' '),names=spell(root,ds),pcs=names.map(pc),out=[];for(let s=0;s<6;s++)for(let f=from;f<=to;f++){const i=pcs.indexOf(mod(midi(s,f),12));if(i>=0)out.push({s,f,name:names[i],deg:ds[i],root:i===0,midi:midi(s,f)})}return out};
 return{LEVELS,OPEN,SH,FL,pc,label,midi,freq,deg,degs,spell,QUAL,CHORDS,SCALES,INTERVALS,PROG,CFG,PHASES,REVIEW,day,plus,blank,slug,review,newSkill,due,clean,merge,toCode,fromCode,ladder,clicks,pitch,nearest,scaleNotes,mod}})();
 if(typeof module!=='undefined')module.exports=GT;
+</script>
+
+<script id="course">
+/* The teacher's ears and the course. No page access here, so tests can run it on its own. Needs GT. */
+const GC=(()=>{
+/* ---------- listening ---------- */
+const fftMag=(x,at,n,size)=>{const re=new Float64Array(size),im=new Float64Array(size);for(let i=0;i<n;i++){const j=at+i;re[i]=(j>=0&&j<x.length?x[j]:0)*(.5-.5*Math.cos(2*Math.PI*i/(n-1)))}
+ for(let i=1,j=0;i<size;i++){let b=size>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){const t=re[i];re[i]=re[j];re[j]=t}}
+ for(let len=2;len<=size;len<<=1){const a=-2*Math.PI/len,h=len>>1;for(let k=0;k<h;k++){const c=Math.cos(a*k),s=Math.sin(a*k);for(let i=k;i<size;i+=len){const u=re[i+h]*c-im[i+h]*s,v=re[i+h]*s+im[i+h]*c;re[i+h]=re[i]-u;im[i+h]=im[i]-v;re[i]+=u;im[i]+=v}}}
+ const m=new Float64Array(size>>1);for(let i=0;i<m.length;i++)m[i]=Math.hypot(re[i],im[i])/n;return m};
+const peaks=(m,hz)=>{let mx=0;for(const v of m)if(v>mx)mx=v;const o=[];for(let i=2;i<m.length-2&&i*hz<2700;i++)if(m[i]>m[i-1]&&m[i]>=m[i+1]&&m[i]>.006*mx){const a=m[i-1],b=m[i],c=m[i+1],k=a+c-2*b;o.push([(i+(k?(a-c)/(2*k):0))*hz,b])}return o};
+const near=(ps,f,c=38)=>{const w=Math.max(f*(2**(c/1200)-1),1.7);let v=0;for(const[g,a]of ps)if(Math.abs(g-f)<w&&a>v)v=a;return v};
+// A new note is what appeared in the sound since just before the pluck, so strings still ringing do not confuse it.
+class Ear{
+ constructor(rate,{gap=.14,seconds=90}={}){this.rate=rate;this.x=new Float32Array(rate*seconds|0);this.n=0;this.hop=Math.round(rate*.01);this.e=[];this.gap=gap;this.last=-9;this.wait=[];this.notes=[];this.floor=.02;this.loud=0}
+ push(chunk){const k=Math.min(chunk.length,this.x.length-this.n);this.x.set(k===chunk.length?chunk:chunk.subarray(0,k),this.n);this.n+=k;const out=[];
+  while((this.e.length+1)*this.hop<=this.n){const a=this.e.length*this.hop;let h=0,l=0;for(let i=a;i<a+this.hop;i++){const v=this.x[i],d=v-.95*(i?this.x[i-1]:0);h+=d*d;l+=v*v}h=Math.sqrt(h/this.hop);l=Math.sqrt(l/this.hop);this.loud=l;const i=this.e.length;this.e.push(h);
+   if(i>3)this.floor=Math.min(this.floor*1.002,Math.max(h,.0002));const from=Math.max(0,i-7);let p=0,c=0;for(let j=from;j<i-1;j++){p+=this.e[j];c++}p=c?p/c:0;const t=i*this.hop/this.rate;
+   if(l>.004&&h>Math.max(.0008,this.floor*4)&&h>p*1.7&&t-this.last>this.gap){this.last=t;this.wait.push(t)}}
+  while(this.wait.length&&this.n>=(this.wait[0]+.22)*this.rate){const n=this.look(this.wait.shift());if(n){this.notes.push(n);out.push(n)}}return out}
+ finish(){const out=[];while(this.wait.length){const n=this.look(this.wait.shift());if(n){this.notes.push(n);out.push(n)}}return out}
+ look(t){const r=this.rate,n=Math.round(r*.18),size=16384,hz=r/size,on=Math.round(t*r),post=fftMag(this.x,on+Math.round(r*.025),n,size),pre=fftMag(this.x,on-n-Math.round(r*.012),n,size),d=post.map((v,i)=>Math.max(0,v-1.1*pre[i]));
+  const dp=peaks(d,hz),pp=peaks(post,hz),sal=[];let best=0,bm=null;for(let m=40;m<=84;m++){const f=GT.freq(m);let s=0;for(let h=1;h<=6;h++)s+=.8**(h-1)*Math.sqrt(near(dp,f*h));sal[m]=s;if(s>best){best=s;bm=m}}
+  const close=sal.map((s,m)=>s>=.93*best?GT.mod(m,12):-1).filter(x=>x>=0),ch=new Array(12).fill(0);for(let m=40;m<=79;m++)ch[m%12]+=Math.sqrt(near(pp,GT.freq(m),32));
+  const y=GT.pitch(this.x.subarray(Math.min(this.n,on+Math.round(r*.05)),Math.min(this.n,on+Math.round(r*.05)+4096)),r);if(y){const ym=Math.round(69+12*Math.log2(y/440));if(sal[ym]>=.45*best){bm=ym}}
+  return best>0?{t,midi:bm,pcs:[...new Set([GT.mod(bm,12),...close])],chroma:ch}:null}
+}
+const tpl={};const template=frets=>{const k=frets.join();if(tpl[k])return tpl[k];const v=new Array(12).fill(0);frets.forEach((f,s)=>{if(f===null)return;const p=GT.midi(s,f);[[0,1],[12,.75],[19,.5],[24,.42],[28,.3]].forEach(([h,w])=>{if(p+h<=79)v[(p+h)%12]+=w})});return tpl[k]=v};
+const cos=(a,b)=>{const mean=x=>x.reduce((p,q)=>p+q)/12,ma=mean(a),mb=mean(b);let ab=0,aa=0,bb=0;for(let i=0;i<12;i++){const p=a[i]-ma,q=b[i]-mb;ab+=p*q;aa+=p*p;bb+=q*q}return aa&&bb?ab/Math.sqrt(aa*bb):0};
+const chordScore=(chroma,name)=>cos(chroma,template(chord(name).frets));
+const chord=n=>{const c=GT.CHORDS.find(c=>c.name===n);if(!c)throw Error('no chord '+n);return c};
+// Free time: were the right notes heard, in the right order?
+const judgeFree=(heard,want)=>{const n=heard.length,m=want.length,L=Array.from({length:n+1},()=>new Array(m+1).fill(0)),eq=(h,w)=>h.pcs.includes(GT.mod(w,12));for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)L[i][j]=eq(heard[i-1],want[j-1])?L[i-1][j-1]+1:Math.max(L[i-1][j],L[i][j-1]);
+ const got=new Array(m).fill(false);let i=n,j=m;while(i&&j){if(eq(heard[i-1],want[j-1])&&L[i][j]===L[i-1][j-1]+1){got[j-1]=true;i--;j--}else if(L[i-1][j]>=L[i][j-1])i--;else j--}
+ const missed=got.map((g,k)=>g?-1:k).filter(k=>k>=0);return{ok:!missed.length||(m>=8&&missed.length<=1),got,missed,extra:n-got.filter(Boolean).length,total:m,heard:n}};
+// In time: a steady delay between player, room and microphone is measured and forgiven. Uneven playing is not.
+const judgeTimed=(heard,ev,bpm,need=.85)=>{const beat=60/bpm,gaps=ev.slice(1).map((e,i)=>e.t-ev[i].t),tol=Math.min(.17*beat,.4*Math.min(...gaps,9)),max=Math.min(.32,.4*beat);
+ const match=off=>{let k=0,used=new Set(),hit=[];for(const e of ev){let b=-1,bd=tol;for(let i=k;i<heard.length;i++){const d=Math.abs(heard[i].t-e.t-off);if(d<bd&&!used.has(i)){bd=d;b=i}if(heard[i].t>e.t+off+tol)break}if(b>=0){used.add(b);k=b+1}hit.push(b)}return hit};
+ let best=null,score=-1;for(let o=-.06;o<=max;o+=.01){const h=match(o),s=h.filter(x=>x>=0).length-h.reduce((a,x,i)=>a+(x>=0?Math.abs(heard[x].t-ev[i].t-o):0),0)*.5;if(s>score){score=s;best=h}}
+ const hits=best.filter(x=>x>=0).length,late=best.map((x,i)=>x<0?i:-1).filter(i=>i>=0);
+ const wrong=[];ev.forEach((e,i)=>{if(e.midi!=null&&best[i]>=0&&!heard[best[i]].pcs.includes(GT.mod(e.midi,12)))wrong.push(i)});
+ const names=[...new Set(ev.map(e=>e.chord).filter(Boolean))],bars={};ev.forEach((e,i)=>{if(e.chord&&best[i]>=0){const c=heard[best[i]].chroma,b=bars[e.bar]??={name:e.chord,s:{}};for(const n of names)b.s[n]=(b.s[n]||0)+chordScore(c,n)}});
+ const badBars=Object.entries(bars).filter(([,b])=>names.length>1?b.s[b.name]<Math.max(...Object.values(b.s))-.001:false).map(([k,b])=>({bar:+k,name:b.name}));
+ let pace=null;const hg=heard.slice(1).map((h,i)=>h.t-heard[i].t).sort((a,b)=>a-b),wg=[...gaps].sort((a,b)=>a-b);if(hg.length>=3&&Math.abs(heard.length-ev.length)<=2){const r=(heard[heard.length-1].t-heard[0].t)/(heard.length-1)/((ev[ev.length-1].t-ev[0].t)/(ev.length-1));pace=r<.95?'fast':r>1.05?'slow':null}
+ const nb=Object.keys(bars).length;return{ok:hits>=need*ev.length&&wrong.length<=(1-need)*ev.length&&badBars.length<=(nb>=4?.25*nb:0),hits,total:ev.length,late,wrong,badBars,pace,heard:heard.length}};
+
+/* ---------- the course ---------- */
+const N=s=>s.split(' ').map(x=>{const[a,b]=x.split(':').map(Number);return[6-a,b]}); // "string:fret"
+const EX={},ex=(id,o)=>{EX[id]={id,...o}};
+const notes=(id,name,seq,say,fix,bpm,goal,o={})=>ex(id,{kind:'notes',name,seq:N(seq),say,fix,bpm,goal,per:1,...o});
+const pick=(id,name,ch,say,fix,o={})=>{const c=chord(ch),only=o.only||[0,1,2,3,4,5];ex(id,{kind:'pick',name,chord:ch,seq:c.frets.map((f,s)=>[s,f]).filter(([s,f])=>f!==null&&only.includes(s)),say,fix,...o})};
+const play=(id,name,chords,say,fix,bpm,goal,o={})=>ex(id,{kind:'strum',name,chords:chords.split(' | '),pat:[0,1,2,3],say,fix,bpm,goal,...o});
+const DU=[0,1,1.5,2,3,3.5],CH=[0,1.5];
+// never played
+notes('open','The six open strings','6:0 5:0 4:0 3:0 2:0 1:0','Pluck each string once, from the thickest to the thinnest. Nothing to press. Let each one ring.','Slow down, and give each string its own clear pluck.');
+notes('press','First pressed note','1:3 1:3 1:3 1:3','Put your ring finger on the thinnest string at fret 3, close behind the metal strip. Pluck it four times.','Slide the fingertip closer to the metal strip.',50,60);
+notes('steps','First Steps','1:0 1:1 1:3 1:1 1:0 1:3 1:1 1:0','This is your first tune, on the thinnest string only. Open, 1, 3, 1, then open, 3, 1, open.','Say the fret numbers aloud as you play.',50,60);
+pick('em','The E minor chord','Em','Two fingers, side by side, at fret 2. Now pluck all six strings one at a time, thickest first.','A quiet string is usually being touched. Curl the finger next to it.');
+play('emstrum','Steady strums on E minor','Em | Em','Hold E minor and strum down once on every beat. I count you in, then I go quiet and listen.','Aim for even strums. Loud or soft does not matter.',50,64);
+pick('am','The A minor chord','Am','Keep the same finger shape as E minor, move it one string thinner, and add your index on string 2. Leave out the thickest string.','Stand the index finger on its tip.');
+play('tide','Slow Tide','Em | Em | Am | Am','Four strums each. Two bars of E minor, two bars of A minor.','Move your fingers on the last strum of the bar, even if that strum sounds messy.',50,64,{song:1});
+notes('two','Notes on string 2','2:0 2:1 2:3 2:1 2:0','The same frets as before, now on string 2. Open, 1, 3, 1, open.','Use one finger for each fret: index at 1, ring at 3.',50,64);
+notes('ode','Ode to Joy','1:0 1:0 1:1 1:3 1:3 1:1 1:0 2:3 2:1 2:1 2:3 1:0 2:3 2:1 2:1','A famous tune by Beethoven, on two strings. Follow the lit notes.','Learn it in halves. The first half stays on string 1 until its last note.',54,70,{song:1});
+// beginner
+pick('e','The E major chord','E','E minor with your index added on string 3. Pluck each string, thickest first.','Curl the index so string 2 can ring.');
+pick('a','The A major chord','A','Three fingers in a row at fret 2. Start from string 5.','Squeeze the three fingers close together, near the fret.');
+pick('d','The D major chord','D','A small triangle on the three thinnest strings. Pluck four strings, starting from string 4.','Bring the ring finger up onto its tip so string 1 rings.');
+play('porch','Porch Light','D | A | Em | A','One bar on each chord, one strum on each beat.','Get to the new chord on beat 1, even with only one finger down.',60,80,{song:1});
+pick('g','The G major chord','G','A wide stretch. Pluck all six strings, thickest first.','Lean the middle finger so it just clears string 5.');
+pick('c','The C major chord','C','Start from string 5, and pluck down to the thinnest.','Arch the index so string 1 stays open and clear.');
+play('gcd','G, C and D','G | C | D | G','One bar each. These three belong together, and hundreds of songs use them.','Move the finger with the furthest to go first.',60,84,{pat:DU});
+notes('grace','Amazing Grace','4:0 3:0 2:0 3:0 2:0 3:2 3:0 4:2 4:0','The opening of an old hymn. Play it in free time first, like singing.','Hum the line once, then play it.',60,76,{song:1,free:1});
+pick('a7','The A7 chord','A7','A major with the middle finger lifted out. Start from string 5.','Leave a clear gap over string 3.');
+play('sevens','A7, D7 and E7','A7 | D7 | A7 | E7','One bar on each. These chords sound like they want to move on.','Keep the strumming hand moving, and let the fretting hand catch up.',64,88);
+play('kitchen','Kitchen Blues','A7 | A7 | A7 | A7 | D7 | D7 | A7 | A7 | E7 | D7 | A7 | E7','A whole twelve-bar blues. Watch the chart and stay with the beat.','If you get lost, wait for the next bar and come back in.',70,92,{song:1});
+notes('gscale','G major scale','6:3 5:0 5:2 5:3 4:0 4:2 4:4 3:0','Eight notes from G up to G.','One finger per fret, and let each note last until the next.',64,92);
+notes('scar','Scarborough Fair','3:2 3:2 1:0 1:0 1:0 2:0 2:1 2:0 3:2','The opening of an old English song.','Take the jump from string 3 to string 1 on its own first.',64,84,{song:1,free:1});
+notes('empent','E minor pentatonic','6:0 6:3 5:0 5:2 4:0 4:2 3:0 3:2 2:0 2:3 1:0 1:3','Five notes, over and over, that all fit with E minor.','Two notes on each string. Think in pairs.',64,96);
+pick('fmaj7','The F major 7 chord','Fmaj7','A first step to the big F chord. Four strings, starting from string 4.','Keep string 1 open and clear.');
+play('campfire','Four-chord song','G | D | Em | C','One bar each, down and up strums. Keep your hand swinging the whole time.','Strum lighter and let the hand swing like a pendulum.',64,88,{pat:DU,song:1});
+// intermediate
+pick('fsmall','Small F','F','Only the four thinnest strings. Your index lies flat across strings 1 and 2.','Roll the index slightly onto its side.',{only:[2,3,4,5]});
+pick('f','F barre','F','Now all six. Let the weight of your arm pull the index in, instead of squeezing.','Move the index closer to the fret, and drop the elbow.');
+play('amfcg','A minor, F, C, G','Am | F | C | G','One bar each, down and up. The barre comes and goes, so rest the hand on the open chords.','Let go completely as soon as you leave the F.',66,96,{pat:DU});
+pick('bm','B minor barre','Bm','Start from string 5. The index covers fret 2.','Check that the index lies straight behind the fret.');
+play('harbour','Harbour Road','Bm | G | D | A','Two easy chords after each barre. Down and up strums.','Aim the index first. The other fingers follow.',70,100,{pat:DU,song:1});
+notes('ampent','A minor pentatonic, frets 5 to 8','6:5 6:8 5:5 5:7 4:5 4:7 3:5 3:7 2:5 2:8 1:5 1:8','Two notes on every string. The first is A, your home note.','Keep the little finger low and ready for fret 8.',70,112,{per:2});
+notes('question','Question and answer','3:7 2:5 2:8 2:5 3:7 3:5 4:7','A question that climbs, and an answer that falls back home to A.','Leave a breath after the third note.',72,100,{song:1});
+play('caminor','C, A minor, F, G','C | Am | F | G','Chords one, six, four and five in C. Same numbers, any key.','Say the numbers as you change: one, six, four, five.',72,108,{pat:DU});
+notes('cscale','C major scale, movable','5:3 5:5 4:2 4:3 4:5 3:2 3:4 3:5','No open strings, so this shape works in any key.','Keep one finger per fret and stay in position.',72,112,{per:2});
+play('newkey','The same song in G','G | Em | C | D','One, six, four and five again, now in G.','Think of the numbers and not of the letters.',72,108,{pat:DU,song:1});
+notes('finger','Fingerstyle on C major 7','5:3 4:2 3:0 2:0 5:3 4:2 3:0 2:0','Hold C major 7. Thumb on strings 5 and 4, then index and middle.','Let every note ring into the next.',72,104,{per:2});
+notes('join','Pentatonic across two positions','6:5 6:8 5:5 5:7 4:5 4:7 4:10 3:7 3:9 2:8 2:10 1:8 1:10','Slide up on string 4 and carry on in the higher shape.','Practise only the slide: fret 7 to fret 10.',72,104,{per:2});
+// advanced
+pick('g7shell','G7 shell','G7 (shell)','Four notes. The third is on string 3 and the seventh is on string 4.','Damp string 5 with the finger that plays string 6.');
+play('iivi','Two, five, one in C','Dm7 (barre) | G7 (shell) | Cmaj7 (barre) | Cmaj7 (barre)','Listen to the seventh of each chord fall to the third of the next.','Move the inner voices first and let the bass follow.',90,132,{pat:CH});
+notes('line','A line through the changes','5:5 4:3 4:7 3:5 3:4 4:5 4:3 5:5 4:2','Up D minor 7, down G7, and land on E, the third of C.','Aim for the last note. Everything before leads there.',84,132,{per:2});
+notes('dorian','D Dorian','5:5 4:2 4:3 4:5 3:2 3:4 3:5 2:3','Minor, with a bright sixth. Listen for the B.','Lean on the B so the colour comes out.',92,144,{per:2});
+play('colour','C9, G13 and E7 sharp 9','C9 | G13 | C9 | E7♯9','Three colours of the same kind of chord. Keep the strikes short.','Relax the hand straight after each strike.',88,120,{pat:CH});
+play('ferry','Late Ferry','Dm7 (barre) | G7 (shell) | Cmaj7 (barre) | Cmaj7 (barre) | Cm7 | F7 | B♭maj7 | B♭maj7','The same small journey twice, the second time a step lower.','Learn bars 4 to 6 on their own, then join them.',92,132,{pat:CH,song:1});
+notes('fast','Two positions, faster','6:5 6:8 5:5 5:7 4:5 4:7 4:10 3:7 3:9 2:8 2:10 1:8 1:10 1:8 2:10 2:8','Relaxed and even. Speed comes from small movements.','Drop the tempo until it feels lazy, then climb.',96,150,{per:2});
+const U=(id,title,why,items,song,ear,jam)=>({id,title,why,items,song,ear,jam});
+const COURSE={
+never:[U('n1','First sounds','You will play your first notes, and a small tune.',['open','press'],'steps','updown',['E','minpent',0,3]),U('n2','Your first chord','One chord, played steadily, already sounds like music.',['em','emstrum'],'steps','updown',['E','minpent',0,3]),U('n3','Your first change','Two chords, and you have a song.',['am'],'tide','home',['E','minpent',0,3]),U('n4','A real tune','Today you play something everyone knows.',['two'],'ode','home',['E','minpent',0,3])],
+beginner:[U('b1','Clean changes','Three bright chords, and a song that uses them.',['e','a','d'],'porch','quality',['E','minpent',0,3]),U('b2','The big three','G, C and D open up hundreds of songs.',['g','c','gcd'],'grace','home',['G','majpent',0,3]),U('b3','The blues','Twelve bars that never get old.',['a7','sevens'],'kitchen','home',['A','minpent',0,3]),U('b4','Melody','Now you play the tune as well as the chords.',['gscale'],'scar','interval',['G','major',0,3]),U('b5','Your own solo','Five notes to improvise with, and a first step to F.',['empent','fmaj7'],'campfire','quality',['E','minpent',0,3])],
+intermediate:[U('i1','The barre','F, in small pieces, until it rings.',['fsmall','f'],'amfcg','quality',['A','minpent',5,8]),U('i2','Barres in a song','B minor, and a song that gives your hand rests.',['bm'],'harbour','prog',['A','minpent',5,8]),U('i3','Lead guitar','One scale shape, and how to make it talk.',['ampent'],'question','interval',['A','minpent',5,8]),U('i4','Any key','Learn the numbers, and every song moves with you.',['cscale','caminor'],'newkey','prog',['C','major',2,5]),U('i5','The whole neck','Two shapes become one, and your fingers replace the pick.',['finger','join'],'harbour','interval',['A','minpent',5,10])],
+advanced:[U('a1','Voice leading','Small chords where every note has somewhere to go.',['g7shell'],'iivi','quality',['C','major',2,7]),U('a2','Lines through changes','Solo on the chords and not only on the scale.',['line'],'iivi','prog',['C','major',2,7]),U('a3','Colour','Modes and rich chords, used for their sound.',['dorian','colour'],'ferry','quality',['D','dorian',2,7]),U('a4','Speed with ease','Fast, and still relaxed.',['fast'],'ferry','interval',['A','minpent',5,10]),U('a5','Performance','One take, no stops, as if someone is listening.',['line','fast'],'ferry','prog',['A','minpent',5,10])]};
+const CHECK={never:['open','press'],beginner:['em','tide'],intermediate:['campfire','fsmall'],advanced:['join','iivi']};
+const STEP=l=>GT.CFG[l].step;
+const unitOf=(st,level)=>{const us=COURSE[level],done=st.units||{},i=us.findIndex(u=>!done[u.id]);if(i>=0)return{unit:us[i],i,of:us.length,again:false};let k=0;us.forEach((u,j)=>{if(done[u.id].at<done[us[k].id].at)k=j});return{unit:us[k],i:k,of:us.length,again:true}};
+const skillKey=e=>GT.slug(e.name),exOf=k=>Object.values(EX).find(e=>skillKey(e)===k);
+const dueEx=(st,today,skip=[])=>GT.due(st,today).map(([k])=>exOf(k)).filter(e=>e&&!skip.includes(e.id)).slice(0,2);
+// The stages of one exercise: free first, then in time, a little faster each time it is clean.
+const stages=(e,level,saved)=>{if(e.kind==='pick')return[{free:true},{free:true}];const s=STEP(level),top=Math.max(e.goal||0,saved||0)+(saved>=e.goal?10:0),b=e.bpm?Math.min(top,Math.max(e.bpm,saved||0)):0,t=b?[b,b+s,b+2*s].filter(x=>x<=top).map(bpm=>({bpm})):[];return e.kind==='notes'?[{free:true},...t]:t};
+const begin=list=>({list,i:0,tries:0,miss:0,run:0,best:0,passed:0,done:null});
+const after=(s,ok,step)=>{const n={...s,tries:s.tries+1,list:s.list.map(x=>({...x}))},cur=n.list[n.i];if(ok){n.run=0;n.passed++;if(cur.bpm)n.best=Math.max(n.best,cur.bpm);if(n.i>=n.list.length-1)n.done='pass';else n.i++}else{n.miss++;n.run++;if(cur.bpm)cur.bpm=Math.max(40,cur.bpm-2*step);if(n.miss>=3)n.done=n.passed?'shaky':'miss'}if(!n.done&&n.tries>=6)n.done=n.passed>=n.list.length-1?'pass':'shaky';return n};
+// What the student is asked to play, as a list of moments
+const events=(e,bpm)=>{const b=60/bpm;if(e.kind!=='strum')return e.seq.map(([s,f],i)=>({t:i*b/e.per,midi:GT.midi(s,f)}));const o=[];e.chords.forEach((c,bar)=>{for(const p of e.pat)o.push({t:(bar*4+p)*b,chord:c,bar})});return o};
+const length=(e,bpm)=>e.kind==='strum'?e.chords.length*4*60/bpm:(e.seq.length/(e.per||1)+.5)*60/bpm;
+const where=([s,f])=>`string ${6-s}, ${f?'fret '+f:'open'}`;
+const spoken=n=>n.replace(/ \(.*/,'').replace('maj7',' major 7').replace(/^([A-G][♯♭]?)m7♭5$/,'$1 half-diminished').replace(/^([A-G][♯♭]?)m7$/,'$1 minor 7').replace(/^([A-G][♯♭]?)m$/,'$1 minor').replace('♯',' sharp ').replace('♭',' flat ').replace(/ +/g,' ').trim();
+// One thing to say about what was heard. Never more than one correction.
+const coach=(e,r,stage)=>{if(!r.heard)return{text:'I did not hear the guitar. Move a little closer and try again.',quiet:true};
+ if(stage.free){if(r.ok)return{text:e.kind==='pick'?(r.missed.length?`${r.total-r.missed.length} of ${r.total} strings rang.`:`All ${r.total} strings rang.`):(r.missed.length?`${r.total-r.missed.length} of ${r.total} notes, in order.`:`All ${r.total} notes, in order.`)};
+  if(r.missed.length>r.total/2)return{text:`I only caught ${r.total-r.missed.length} of ${r.total}. Go slower, one clear note at a time.`};const k=r.missed[0];return{text:e.kind==='pick'?`I did not hear string ${6-e.seq[k][0]} clearly. ${e.fix}`:`I missed the note at ${where(e.seq[k])}. ${e.fix}`,at:k}}
+ if(r.ok)return{text:`${r.hits} of ${r.total} on the beat${r.badBars.length?`. Bar ${r.badBars[0].bar+1} was the untidy one`:''}.`};
+ if(r.hits<.85*r.total)return{text:r.pace==='fast'?'You ran ahead of the beat. Breathe out and let it be slower.':r.pace==='slow'?'You fell behind the beat. I will slow it down for you.':`${r.hits} of ${r.total} landed on the beat. ${e.fix}`,at:r.late[0]};
+ if(r.badBars.length)return{text:`Your rhythm held. The ${spoken(r.badBars[0].name)} in bar ${r.badBars[0].bar+1} was not clear. ${e.fix}`,at:r.badBars[0].bar};
+ return{text:`Your timing held. The note at ${where(e.seq[r.wrong[0]])} came out different. ${e.fix}`,at:r.wrong[0]}};
+const jamReport=(heard,[root,scale])=>{const ds=GT.SCALES[scale][1].split(' '),p=GT.spell(root,ds).map(GT.pc),inn=heard.filter(h=>h.pcs.some(x=>p.includes(x))).length,last=heard[heard.length-1];return{n:heard.length,inn,home:!!last&&last.pcs.includes(GT.pc(root))}};
+return{Ear,judgeFree,judgeTimed,chordScore,chord,EX,COURSE,CHECK,STEP,unitOf,skillKey,exOf,dueEx,stages,begin,after,events,length,coach,jamReport,spoken,where}})();
+if(typeof module!=='undefined')module.exports=GC;
 </script>
 
 <script>
@@ -316,7 +491,7 @@ $('left').onchange=e=>{st.prefs={...st.prefs,left:e.target.checked};st.prefsAt=n
 /* chords */
 let ci=0,list=[];const tones=c=>c.frets.map((f,s)=>f===null?null:GT.midi(s,f));
 function chordNames(c){const ds=GT.degs(c.q),sp=GT.spell(c.root,ds);return tones(c).map(m=>{if(m===null)return null;return sp[sp.findIndex(n=>GT.pc(n)===GT.mod(m,12))]})}
-function drawC(){const c=list[ci];if(!c)return;const fr=c.frets.filter(f=>f),mx=Math.max(...fr,1),from=mx<=4?1:Math.min(...fr),rows=4+(mx-from>3?1:0),W=300,top=56,sx=44,gy=54,H=top+rows*gy+40,left=st.prefs.left,x=s=>34+(left?5-s:s)*sx,nm=chordNames(c);
+function chordSvg(c){const fr=c.frets.filter(f=>f),mx=Math.max(...fr,1),from=mx<=4?1:Math.min(...fr),rows=4+(mx-from>3?1:0),W=300,top=56,sx=44,gy=54,H=top+rows*gy+40,left=st.prefs.left,x=s=>34+(left?5-s:s)*sx,nm=chordNames(c);
  let h=`<rect x="20" y="${top}" width="${5*sx+28}" height="${rows*gy}" fill="var(--wood)"/><rect x="20" y="${top-(from===1?7:1)}" width="${5*sx+28}" height="${from===1?8:2}" fill="${from===1?'var(--ink)':'var(--soft)'}"/>`;
  for(let r=1;r<=rows;r++)h+=`<rect x="20" y="${top+r*gy-1}" width="${5*sx+28}" height="2.5" fill="#a8958a"/>`;
  for(let s=0;s<6;s++)h+=`<line x1="${x(s)}" x2="${x(s)}" y1="${top}" y2="${top+rows*gy}" stroke="var(--steel)" stroke-width="${1+(5-s)*.45}"/>`;
@@ -324,8 +499,8 @@ function drawC(){const c=list[ci];if(!c)return;const fr=c.frets.filter(f=>f),mx=
  const by={};c.frets.forEach((f,s)=>{if(f)(by[c.fingers[s]+'-'+f]??=[]).push(s)});for(const[k,ss]of Object.entries(by))if(ss.length>1){const f=+k.split('-')[1],a=x(ss[0]),b=x(ss[ss.length-1]),yy=top+(f-from+.5)*gy;h+=`<rect x="${Math.min(a,b)-16}" y="${yy-16}" width="${Math.abs(b-a)+32}" height="32" rx="16" fill="${HOT}"/>`}
  c.frets.forEach((f,s)=>{if(f===null)h+=`<text x="${x(s)}" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="var(--redink)">×</text>`;else if(f===0)h+=`<circle cx="${x(s)}" cy="32" r="8" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;else{const yy=top+(f-from+.5)*gy;h+=`<circle cx="${x(s)}" cy="${yy}" r="16" fill="${HOT}"/><text x="${x(s)}" y="${yy+6}" text-anchor="middle" font-size="17" font-weight="700" fill="#21130f">${c.fingers[s]||''}</text>`}
   if(f!==null)h+=`<text x="${x(s)}" y="${H-12}" text-anchor="middle" font-size="15" fill="var(--ink)">${nm[s]}</text>`});
- $('cdia').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:360px;display:block" role="img" aria-label="${esc(c.name)} chord diagram. ${c.frets.map((f,s)=>`String ${6-s}: ${f===null?'not played':f?'fret '+f+', finger '+c.fingers[s]:'open'}`).join('. ')}">${h}</svg>`;
- $('cname').textContent=c.name;$('cnotes').textContent=`${c.root} ${GT.QUAL[c.q][1]}. Notes: ${GT.spell(c.root,GT.degs(c.q)).join(', ')}.`;$('ctip').textContent='× means do not play that string, a ring means play it open. Numbers are fingers: 1 index, 2 middle, 3 ring, 4 little.'}
+ return`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:360px;display:block" role="img" aria-label="${esc(c.name)} chord diagram. ${c.frets.map((f,s)=>`String ${6-s}: ${f===null?'not played':f?'fret '+f+', finger '+c.fingers[s]:'open'}`).join('. ')}">${h}</svg>`}
+function drawC(){const c=list[ci];if(!c)return;$('cdia').innerHTML=chordSvg(c);$('cname').textContent=c.name;$('cnotes').textContent=`${c.root} ${GT.QUAL[c.q][1]}. Notes: ${GT.spell(c.root,GT.degs(c.q)).join(', ')}.`;$('ctip').textContent='× means do not play that string, a ring means play it open. Numbers are fingers: 1 index, 2 middle, 3 ring, 4 little.'}
 function chips(){list=GT.CHORDS.filter(c=>c.lv<=li()).sort((a,b)=>b.lv-a.lv||0);if(lvl()==='never')list.sort((a,b)=>GT.CHORDS.indexOf(a)-GT.CHORDS.indexOf(b));ci=0;const o=list.map((c,i)=>`<option value="${i}">${c.name}</option>`).join('');$('cchips').innerHTML=list.map((c,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${c.name}</button>`).join('');$('chg').innerHTML=o;$('chg').value=1;drawC()}
 $('cchips').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;ci=+b.dataset.i;$('cchips').querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-pressed',i===ci));drawC()};
 $('strum').onclick=()=>{hush();audio();strum(tones(list[ci]).filter(m=>m!==null))};$('pick').onclick=()=>{hush();audio();tones(list[ci]).filter(m=>m!==null).forEach((m,i)=>pluck(m,i*.45,.7))};
@@ -341,17 +516,17 @@ $('splay').onclick=()=>{hush();audio();let ms=[...new Set(curS().n.map(d=>d.midi
 
 /* ear training: starts with two choices, grows as you get them right */
 const E={right:0,all:0,hist:[],size:2,q:null,done:false};const ETXT={updown:'Is the second note higher, lower or the same?',home:'Does the tune finish at home, or left hanging?',interval:'How far apart are the two notes?',quality:'What kind of chord is it?',prog:'Which chords did you hear?'},ENAME={updown:'Higher or lower',home:'Home or not',interval:'Intervals',quality:'Chord types',prog:'Chord progressions'};
-const ename=v=>$('etype').value==='interval'?GT.INTERVALS[v]:$('etype').value==='quality'?GT.QUAL[v][1]:v;
+const ename=(v,t=$('etype').value)=>t==='interval'?GT.INTERVALS[v]:t==='quality'?GT.QUAL[v][1]:v;
 function eTypes(){$('etype').innerHTML=Object.keys(cfg().ear).map(k=>`<option value="${k}">${ENAME[k]}</option>`).join('');E.right=E.all=0;E.size=2;E.hist=[];$('estat').textContent='';eq()}
 function eq(){const t=$('etype').value,pool=cfg().ear[t].slice(0,t==='updown'||t==='home'?9:E.size);E.done=false;E.q={v:pickOne(pool),root:48+(Math.random()*10|0),down:lvl()==='advanced'&&Math.random()<.4,var:Math.random()};E.pool=pool;$('eq').textContent=ETXT[t];$('emsg').textContent='';$('emsg').className='msg';$('enext').hidden=true;$('eans').innerHTML=pool.map((v,i)=>`<button data-v="${i}">${esc(ename(v))}</button>`).join('')}
 const triad=(r,min)=>[r,r+(min?3:4),r+7,r+12];
-function ePlay(){hush();audio();const q=E.q,r=q.root;switch($('etype').value){
+function ePlay(q=E.q,type=$('etype').value){hush();audio();const r=q.root;switch(type){
  case'updown':{const j=3+(q.var*7|0);pluck(r+5);pluck(r+5+(q.v==='Same'?0:q.v==='Higher'?j:-j),.8);break}
  case'home':{const k=[0,2,4,5,4,2];k.forEach((x,i)=>pluck(r+x,i*.38,.7,.36));pluck(r+(q.v==='Home'?0:q.var<.5?-1:2),k.length*.38);break}
  case'interval':{const a=q.down?r+q.v:r,b=q.down?r:r+q.v;pluck(a);pluck(b,.75);pluck(a,1.9,.55);pluck(b,1.9,.55);break}
  case'quality':{const n=GT.degs(q.v).map(d=>r+GT.deg(d).semi);strum(n,.02);n.forEach((m,i)=>pluck(m,1.3+i*.28,.6));break}
  case'prog':GT.PROG[q.v].forEach((x,i)=>strum(triad(r+(Math.abs(x)>7?Math.abs(x)-12:Math.abs(x)),x<0),.02,i*1))}}
-$('eplay').onclick=ePlay;$('enext').onclick=()=>{eq();ePlay()};$('etype').onchange=()=>{E.size=2;E.hist=[];eq()};
+$('eplay').onclick=()=>ePlay();$('enext').onclick=()=>{eq();ePlay()};$('etype').onchange=()=>{E.size=2;E.hist=[];eq()};
 $('eans').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||E.done)return;E.done=true;const ok=E.pool[+b.dataset.v]===E.q.v;E.all++;if(ok)E.right++;E.hist.push(ok);if(E.hist.length>=5&&E.hist.slice(-5).filter(Boolean).length>=4&&E.size<cfg().ear[$('etype').value].length&&!['updown','home'].includes($('etype').value)){E.size++;E.hist=[]}
  $('emsg').className='msg '+(ok?'ok':'no');$('emsg').textContent=(ok?'Yes: ':'It was: ')+ename(E.q.v)+'. Play it again and hum along.';$('estat').textContent=`${E.right} of ${E.all} right. Four out of five adds a new choice.`;$('enext').hidden=false};
 
@@ -384,7 +559,7 @@ function draw(){const t=today(),d=GT.due(st,t),live=Object.entries(st.skills).fi
  const D=Array.from({length:14},(_,i)=>{const x=GT.plus(t,i-13);return ses.filter(s=>s.date===x).reduce((a,s)=>a+s.min,0)}),mx=Math.max(10,...D);$('days').innerHTML=D.map(m=>`<i style="height:${m/mx*100}%"></i>`).join('');$('days').setAttribute('aria-label','Minutes per day, oldest first: '+D.join(', '));
  $('skills').innerHTML=live.sort((a,b)=>a[1].due<b[1].due?-1:1).map(([k,s])=>`<li><b>${esc(s.name)}</b> <span class="soft">next review ${esc(nice(s.due))}${s.count!=null?', '+s.count+' changes a minute':''}${s.bpm?', '+s.bpm+(s.goal?' of '+s.goal:'')+' bpm':''}</span>${s.goal?`<div class="bar"><i style="width:${Math.min(100,(s.bpm||0)/s.goal*100)}%"></i></div>`:''}<div class="row" style="margin:6px 0 0"><button data-x="${k}">Remove</button></div></li>`).join('');
  const v=$('lskill').value;$('lskill').innerHTML=live.map(([k,s])=>`<option value="${k}">${esc(s.name)}</option>`).join('')||'<option value="">No skills yet</option>';if(live.some(([k])=>k===v))$('lskill').value=v;
- $('first').hidden=!!st.level;$('level').value=lvl();$('left').checked=!!st.prefs.left}
+ home();$('level').value=lvl();$('left').checked=!!st.prefs.left}
 
 /* export, import, erase */
 $('copy').onclick=async()=>{const c=GT.toCode(st);try{await navigator.clipboard.writeText(c);$('kmsg').textContent='Copied. Paste it into Claude or into this page on another device.'}catch{$('imp').value=c;$('imp').focus();$('imp').select();$('kmsg').textContent='Copy the selected text by hand.'}};
@@ -396,15 +571,139 @@ let sure=0;$('erase').onclick=()=>{if(now()-sure>6000){sure=now();$('erase').tex
 /* level */
 const LT={never:['Never played','Brand new, or you have only held a guitar.'],beginner:['Beginner','You know a few open chords and change slowly.'],intermediate:['Intermediate','You play whole songs and are working on barre chords.'],advanced:['Advanced','You play confidently across the neck and want to refine.']};
 $('lv').innerHTML=GT.LEVELS.map(l=>`<button data-l="${l}"><b>${LT[l][0]}</b><span>${LT[l][1]}</span></button>`).join('');
-const setLevel=l=>{st.level=l;st.levelAt=now();changed();applyLevel()};$('lv').onclick=e=>{const b=e.target.closest('[data-l]');if(b)setLevel(b.dataset.l)};$('level').onchange=e=>setLevel(e.target.value);
+const setLevel=l=>{if(R)leave();st.level=l;st.levelAt=now();changed();applyLevel()};$('lv').onclick=e=>{const b=e.target.closest('[data-l]');if(b){setLevel(b.dataset.l);lesson(true)}};$('level').onchange=e=>setLevel(e.target.value);
 function applyLevel(){const c=cfg();$('lfrom').value=c.bpm;$('lto').value=c.to;$('lstep').value=c.step;$('sub').value=c.sub;$('tlen').value=c.mins;ladderStart();showBeat(-1);N.open=1;N.back=[];N.right=N.all=N.run=0;$('nstat').textContent='Six right in a row adds a string. Missed notes come back.';nq();chips();scaleUi();eTypes();if(!T.on)tReset();draw()}
 
+/* ---------- the teacher: runs a whole lesson, step by step ---------- */
+const STOP=Symbol('stop'),MOVE=Symbol('move');let R=null,tts=null,ask=null;
+const fast=()=>!!window.__fast,voiceOn=()=>st.prefs.voice!==false;
+if(window.claude&&window.claude.use){window.claude.use('tts').then(x=>{tts=x}).catch(()=>{});window.claude.use('sample').then(x=>{ask=x;$('mask').hidden=!x}).catch(()=>{})}
+const guard=()=>{if(!R||R.stop)throw STOP;if(R.move){R.move=false;throw MOVE}};
+const nap=ms=>new Promise(r=>setTimeout(r,ms));
+// waits, but listens to Pause, Next and Stop
+async function wait(ms,until){const me=R;let left=ms,t=performance.now();R.next=false;for(;;){await nap(Math.min(30,Math.max(1,left)));if(R!==me)throw STOP;guard();const n=performance.now();if(!R.paused)left-=n-t;t=n;if(R.next){R.next=false;return'next'}if(until&&!R.paused&&until())return'done';if(left<=0&&!R.paused)return'time'}}
+const quietVoice=()=>{try{if(tts)tts.stop()}catch{}try{speechSynthesis.cancel()}catch{}};
+const state=(k,t)=>{$('tstate').dataset.k=k;$('tstate').textContent=t};
+const aloud=t=>t.replace(/♯/g,' sharp').replace(/♭/g,' flat').replace(/\bbpm\b/g,'beats a minute');
+async function say(text){guard();$('tsay').textContent=text;state('talk','Your teacher');if(fast())return wait(5);const words=text.split(' ').length;if(!voiceOn())return wait(900+words*270);
+ let done=false;const end=()=>{done=true};if(tts)tts.speak(aloud(text)).then(end,()=>{setTimeout(end,900+words*270)});else if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(aloud(text));u.lang='en';u.onend=end;u.onerror=()=>setTimeout(end,900+words*270);speechSynthesis.cancel();speechSynthesis.speak(u);R.utter=u}else setTimeout(end,900+words*270);
+ await wait(4000+words*650,()=>done);quietVoice()}
+const buttons=(list,cls='')=>{$('tbtns').innerHTML=list.map((b,i)=>`<button data-b="${i}" class="${i?cls:'go'}">${esc(b)}</button>`).join('');return new Promise(r=>{$('tbtns').onclick=e=>{const b=e.target.closest('[data-b]');if(b){$('tbtns').innerHTML='';r(+b.dataset.b)}}})};
+async function choose(list){let v=-1;buttons(list).then(i=>{v=i});state('ask','Your choice');try{while(v<0){await wait(1e7,()=>v>=0)}}finally{$('tbtns').innerHTML=''}return v}
+
+/* lesson microphone: one stream for the whole lesson */
+const Mic={stream:null,live:new Float32Array(4096),take:null};
+async function micOn(){if(Mic.stream)return true;try{audio('play-and-record');if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw 0;const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});Mic.stream=s;Mic.src=ac.createMediaStreamSource(s);Mic.proc=ac.createScriptProcessor(2048,1,1);const z=ac.createGain();z.gain.value=0;Mic.src.connect(Mic.proc);Mic.proc.connect(z);z.connect(ac.destination);
+  Mic.proc.onaudioprocess=e=>{const x=e.inputBuffer.getChannelData(0);Mic.live.copyWithin(0,x.length);Mic.live.set(x,Mic.live.length-x.length);const k=Mic.take;if(k){if(k.t0===null)k.t0=ac.currentTime-x.length/ac.sampleRate;const n=k.ear.push(x);if(n.length)k.on(n);$('meter').firstChild.style.width=Math.min(100,k.ear.loud*450)+'%'}};$('miclive').hidden=false;return true}catch{return false}}
+function micOff(){if(Mic.stream)Mic.stream.getTracks().forEach(t=>t.stop());if(Mic.proc){Mic.proc.onaudioprocess=null;Mic.proc.disconnect();Mic.src.disconnect()}Mic.stream=Mic.take=Mic.proc=null;$('miclive').hidden=true}
+const take=(gap,seconds,on=()=>{})=>Mic.take={ear:new GC.Ear(ac.sampleRate,{gap,seconds}),t0:null,on};
+const turn=d=>dispatchEvent(new CustomEvent('teacher-turn',{detail:d}));
+
+/* pictures */
+const ON='#a9e6d0';
+function figure(e,mark={}){const f=$('tfig');if(!e){f.innerHTML='';return}if(mark.hide){f.innerHTML='<button id="peek">Show me</button>';$('peek').onclick=()=>figure(e);return}
+ if(e.kind==='notes'){const fs=e.seq.map(x=>x[1]),hi=Math.max(...fs),lo=Math.min(...fs.filter(Boolean),hi),from=fs.includes(0)||hi<=4?0:Math.max(1,lo-1),to=Math.max(from+4,hi);
+  f.innerHTML='<div class="neck" id="tneck" style="margin-top:0"></div><div class="seq" id="tseq"></div>';const uniq={};e.seq.forEach((x,i)=>{const k=x.join();uniq[k]??={s:x[0],f:x[1],t:GT.label(GT.midi(...x)).split('/')[0]};if(i===mark.at)uniq[k].fill=HOT;else if(mark.got&&mark.got[i]&&!uniq[k].fill)uniq[k].fill=ON});neck($('tneck'),{from,to,dots:Object.values(uniq)});
+  $('tseq').innerHTML=e.seq.map(([s,x],i)=>`<i class="${mark.got&&mark.got[i]?'got':''} ${i===mark.at?'now':''}"><small>string ${6-s}</small>${x||'open'}</i>`).join('')}
+ else if(e.kind==='pick'){f.innerHTML=chordSvg(GC.chord(e.chord))+'<div class="seq" id="tseq"></div>';$('tseq').innerHTML=e.seq.map(([s],i)=>`<i class="${mark.got&&mark.got[i]?'got':''} ${i===mark.at?'now':''}"><small>string</small>${6-s}</i>`).join('')}
+ else{const names=[...new Set(e.chords)],cur=mark.bar!=null?e.chords[mark.bar]:null;f.innerHTML='<div class="chart">'+e.chords.map((c,i)=>`<i class="${i===mark.bar?'now':''}">${esc(c.replace(/ \(.*/,''))}</i>`).join('')+'</div><div class="shapes">'+names.map(n=>`<div class="${n===cur?'now':''}"><b>${esc(n.replace(/ \(.*/,''))}</b>${chordSvg(GC.chord(n))}</div>`).join('')+'</div>'}}
+async function demo(e,bpm){guard();state('play','Listen');hush();audio();const b=bpm||e.bpm||72;let len;if(e.kind==='pick'){e.seq.forEach(([s,f],i)=>pluck(GT.midi(s,f),i*.4));strum(e.seq.map(([s,f])=>GT.midi(s,f)),.03,e.seq.length*.4+.3);len=e.seq.length*.4+1.5}
+ else{const ev=GC.events(e.kind==='strum'?{...e,chords:e.chords.slice(0,4)}:e,b);for(const v of ev)if(v.chord)strum(tones(GC.chord(v.chord)).filter(m=>m!==null),.018,v.t);else pluck(v.midi,v.t,.7,60/b/(e.per||1)*.95);len=ev[ev.length-1].t+1.1;const t=ac.currentTime;if(!fast()){await wait(len*1000,()=>{const x=ac.currentTime-t;let i=-1;while(i+1<ev.length&&ev[i+1].t<=x)i++;if(i>=0&&i!==R.di){R.di=i;figure(e,ev[i].chord?{bar:ev[i].bar}:{at:i})}return false});R.di=-1;figure(e);hush();return}}
+ if(!fast())await wait(len*1000);hush()}
+
+/* one turn: the student plays, the teacher listens and judges */
+async function selfJudge(e,stage){const v=await choose(['Clean','Nearly','Not yet']);return{ok:v===0,self:true,heard:1,text:v===0?'Good.':e.fix}}
+async function free(e){const want=e.seq.map(([s,f])=>GT.midi(s,f));figure(e,R.memo?{hide:1}:{});if(!R.mic){state('you','Your turn');return selfJudge(e,{free:true})}
+ await wait(fast()?30:450);let r=GC.judgeFree([],want),end=0,since=ac.currentTime;const k=take(.12,70,()=>{r=GC.judgeFree(k.ear.notes,want);since=ac.currentTime;if(!R.memo)figure(e,{got:r.got,at:r.got.indexOf(false)});else $('tcount').textContent=`${r.got.filter(Boolean).length} of ${r.total}`;if(!r.missed.length&&!end)end=ac.currentTime+.25});
+ state('you','Your turn. I am listening.');turn({id:e.id,free:true,want});
+ for(;;){const w=await wait(200,()=>end&&ac.currentTime>end||ac.currentTime-since>(k.ear.notes.length?4:16));if(R.paused)since=ac.currentTime;if(w!=='time')break;if(ac.currentTime>1e9)break}
+ if(R.broke){R.broke=false;Mic.take=null;$('tcount').textContent='';return null}k.ear.finish();r=GC.judgeFree(k.ear.notes,want);Mic.take=null;$('tcount').textContent='';return r}
+async function timed(e,bpm){figure(e,R.memo?{hide:1}:{bar:0,at:0});audio();const b=60/bpm,ev=GC.events(e,bpm),len=GC.length(e,bpm),T0=ac.currentTime+.35+4*b;state('count','Count with me');for(let i=0;i<4;i++)click(T0-(4-i)*b,i?1:2);if(!R.mic)for(let i=0;i<len/b;i++)click(T0+i*b,i%4?0:1);
+ const gaps=ev.slice(1).map((x,i)=>x.t-ev[i].t),me=R;let k=null,beat=-9,pausedAt=false;const lead=T0-Math.min(.3,b*.45);
+ if(R.mic)turn({id:e.id,bpm,t0:T0,ev});
+ await wait((T0-ac.currentTime+len+.55)*1000,()=>{const x=ac.currentTime;if(R.mic&&!k&&x>=lead){k=take(Math.min(.14,.55*Math.min(...gaps)),len+4);state('you','Your turn. I am listening.')}const n=Math.floor((x-T0)/b);if(n!==beat){beat=n;$('tdots').innerHTML=[0,1,2,3].map(i=>`<i class="${i===GT.mod(n,4)&&n<len/b?'on':''}"></i>`).join('');if(n<0)$('tcount').textContent=n+5>0?n+5:'';else{$('tcount').textContent='';if(!R.mic)state('you','Your turn');if(!R.memo&&n<len/b)figure(e,e.kind==='strum'?{bar:Math.min(e.chords.length-1,n>>2)}:{at:Math.min(e.seq.length-1,n*e.per)})}}return false});
+ $('tdots').innerHTML='';$('tcount').textContent='';if(R!==me)throw STOP;if(R.broke){R.broke=false;Mic.take=null;return null}if(!R.mic)return selfJudge(e);
+ if(!k)return{ok:false,heard:0};k.ear.finish();Mic.take=null;return GC.judgeTimed(k.ear.notes,ev.map(v=>({...v,t:v.t+T0-(k.t0??T0)})),bpm)}
+async function attempt(e,stage){for(let q=0;;q++){R.broke=false;R.playing=true;let r;try{r=stage.free?await free(e):await timed(e,stage.bpm)}finally{R.playing=false;Mic.take=null;R.memo=false}
+  if(!r){if(R.slow&&stage.bpm){stage.bpm=Math.max(40,stage.bpm-2*GC.STEP(lvl()));R.slow=false}await say('Let us take that again from the top.');q--;continue}
+  if(r.self)return r;const c=GC.coach(e,r,stage);if(c.quiet){if(q<1){await say(c.text);continue}$('tsay').textContent='I still hear nothing. Is the guitar close to this device?';const v=await choose(['Try again','Go on without the microphone']);if(v){R.mic=false;micOff()}q=-1;continue}
+  return{...r,text:c.text}}}
+const saveSkill=(e,done,best,hard,review)=>{const k=GC.skillKey(e),old=st.skills[k],had=old&&!old.gone;const s=had&&review?GT.review(old,done,today(),now()):had?{...old,box:done==='pass'?old.box:Math.max(0,old.box-1),last:today(),due:GT.plus(today(),1),at:now()}:GT.newSkill(e.name,today(),now(),e.goal?{goal:e.goal}:{});if(best)s.bpm=best;if(done==='pass')delete s.hard;else s.hard=(hard||'').slice(0,200);st.skills[k]=s;changed()};
+async function exercise(e,{review=false,check=false}={}){const key=GC.skillKey(e),saved=(st.skills[key]||{}).bpm||0,step=GC.STEP(lvl());let s=GC.begin(review||check?[e.kind==='pick'||!e.bpm?{free:true}:{bpm:saved||e.bpm}]:GC.stages(e,lvl(),saved)),hard='',prev=0,first=true;
+ try{if(e.free&&!review)s.list=[{free:true},...s.list.filter(x=>x.bpm)];
+  if(review){figure(e,{hide:1});R.memo=true;await say(`From memory: ${e.name}.`)}else{figure(e);await say(`${e.name}. ${e.say}`);if(!check){await say('Listen first.');await demo(e)}}
+  while(!s.done){const g=s.list[s.i];if(R.slow&&g.bpm){g.bpm=Math.max(40,g.bpm-2*step);s.list.forEach((x,i)=>{if(i>s.i&&x.bpm)x.bpm=g.bpm+(i-s.i)*step});R.slow=false}
+   if(g.free)await say(first?'Now you. Take your time.':s.run?'Once more.':'Again, so we know it was no accident.');else await say(!prev?`In time now, ${g.bpm} beats a minute. I count four, then you play.`:g.bpm>prev?`Clean. A little faster: ${g.bpm}.`:g.bpm<prev?`Slower this time: ${g.bpm}.`:'Same speed again.');
+   if(g.bpm)prev=g.bpm;const r=await attempt(e,g);first=false;let ok=r.ok;if(!r.self&&!ok)R.wrong=false;
+   if(!r.self&&r.got&&!ok)figure(e,{got:r.got,at:r.missed[0]});
+   if(!ok&&!r.self){let mine=false;buttons(['I played it right']).then(()=>{mine=true;R.next=true});$('tbtns').firstChild.className='';await say(r.text);if(!mine&&!fast())await wait(1800,()=>mine);$('tbtns').innerHTML='';if(mine){ok=true;await say('Fair enough. I can mishear, so I take your word for it.')}else hard=r.text}else{await say(r.text);if(!ok)hard=r.text}
+   if(review||check){s=GC.after(s,ok,step);if(!s.done&&s.tries>=2)s.done='miss';if(s.done==='pass'&&s.tries>1)s.done='shaky';if(!s.done&&review)figure(e)}else s=GC.after(s,ok,step);
+   if(!s.done&&s.tries%3===0){await say('Take your hand off and shake it loose.');if(!fast())await wait(7000)}}
+ }catch(x){if(x!==MOVE)throw x;R.memo=false;Mic.take=null;hush();$('tbtns').innerHTML='';s.done=s.passed?'shaky':'miss';hard=hard||'skipped'}
+ if(!check){saveSkill(e,s.done,s.best||(review&&s.done==='pass'?saved:0),hard,review);R.log.push({name:e.name,done:s.done,bpm:s.best,miss:s.miss});await say(s.done==='pass'?(review?'Still yours.':'Got it. I will check it again another day.'):s.done==='shaky'?'Good enough for today. It comes back next time.':'We leave it there for today. It will come back, and it will be easier.')}
+ return s}
+
+/* tuning, string by string */
+async function tuning(){part(0);figure(null);if(!R.mic){await say('First we tune. I play each string, and you turn the peg until yours sounds the same.');for(let s=0;s<6;s++){$('tsay').textContent=`String ${6-s}, ${'EADGBE'[s]}${s===0?', the thickest':s===5?', the thinnest':''}.`;state('you','Match this note');let go=false;buttons([s<5?'It matches. Next string':'It matches',"It's all in tune"]).then(i=>{go=true;if(i)s=6});let n=0;while(!go){if(n++%70===0){hush();pluck(GT.OPEN[Math.min(s,5)],0,.9)}if(await wait(40)==='next')break}hush();$('tbtns').innerHTML=''}return}
+ await say('First we tune. Pluck the thickest string, and let it ring.');let all=false;for(let s=0;s<6&&!all;s++){if(s)await say(`String ${6-s}, ${'EADGBE'[s]}.`);$('tfig').innerHTML=`<div class="big" id="tn">${'EADGBE'[s]}</div><div class="needle" aria-hidden="true"><b id="tne"></b></div>`;buttons(["It's all in tune already"]).then(()=>{all=true});$('tbtns').firstChild.className='';state('you',`Pluck string ${6-s}. I am listening.`);turn({id:'tune',tune:s});let good=0,med=[],last='',still=0;while(good<6&&!all){if(await wait(60)==='next')break;const f=GT.pitch(Mic.live,ac.sampleRate);if(!f){med=[];if(++still>110){still=0;last='';$('tsay').textContent=`Pluck string ${6-s} once more.`;turn({id:'tune',tune:s})}continue}still=0;med.push(f);if(med.length>5)med.shift();if(med.length<3)continue;const m=[...med].sort((a,b)=>a-b)[med.length>>1],c=1200*Math.log2(m/GT.freq(GT.OPEN[s]));$('tne').style.left=50+Math.max(-48,Math.min(48,c))+'%';const txt=Math.abs(c)>250?'That sounds like a different string, or a long way off.':Math.abs(c)<=7?'Good. Hold it there.':c<0?'Too low. Tighten it a little.':'Too high. Loosen it a little.';if(txt!==last){last=txt;$('tsay').textContent=txt}good=Math.abs(c)<=7?good+1:Math.max(0,good-2)}$('tbtns').innerHTML=''}
+ figure(null);await say('You are in tune.')}
+
+/* ears, invention, looking back */
+async function earTime(u){part(3);figure(null);const type=u.ear,pool=cfg().ear[type];await say('Hands off the guitar. Just listen.');for(let i=0;i<3;i++){const p=type==='updown'||type==='home'?pool:pool.slice(0,2+i),q={v:pickOne(p),root:48+(Math.random()*10|0),var:Math.random()};$('tsay').textContent=ETXT[type];state('play','Listen');ePlay(q,type);let a=-1;while(a<0){a=await choose([...p.map(v=>ename(v,type)),'Play it again']);if(a===p.length){ePlay(q,type);a=-1}}hush();const ok=p[a]===q.v;R.ear=(R.ear||0)+ok;await say(ok?`Yes. ${ename(q.v,type)}.`:`It was: ${ename(q.v,type)}. Listen once more.`);if(!ok&&!fast()){ePlay(q,type);await wait(3000);hush()}}
+ if(R.mic){const[root,sc,a,b]=u.jam,n=pickOne(GT.scaleNotes(root,sc,a,b).filter(x=>x.s>=2));await say('Hum this note. Then find it on your guitar.');audio();pluck(n.midi,0,.9);if(!fast())await wait(2200);hush();await wait(fast()?20:300);let hit=false;const k=take(.12,40,ns=>{if(ns.some(x=>x.pcs.includes(n.midi%12)))hit=true});state('you','Find the note. I am listening.');turn({id:'echo',free:true,want:[n.midi]});await wait(22000,()=>hit);Mic.take=null;await say(hit?`That is it. ${n.name}.`:`It was ${n.name}, on ${GC.where([n.s,n.f])}. Finding notes by ear takes time.`)}}
+async function jam(u){part(3);const[root,sc,a,b]=u.jam,name=GT.SCALES[sc][0].toLowerCase();$('tfig').innerHTML='<div class="neck" id="tneck" style="margin-top:0"></div>';neck($('tneck'),{from:a,to:b,dots:GT.scaleNotes(root,sc,a,b).map(d=>({s:d.s,f:d.f,t:d.name,fill:d.root?HOT:undefined}))});$('tsay').textContent='Now make something up. How should it feel?';const m=await choose(['Calm','Bouncy']);await say(`${m?'Bouncy':'Calm'}, then. Use any of these notes for twenty seconds. Nothing is wrong. Try to finish on a red ${root}.`);
+ let k=null;if(R.mic){await wait(fast()?20:300);k=take(.1,40);turn({id:'jam',free:true,want:[GT.midi(0,0)]})}state('you',R.mic?'Your turn. I am listening.':'Your turn');await wait(fast()?1500:20000);if(k){k.ear.finish();Mic.take=null;const j=GC.jamReport(k.ear.notes,u.jam);await say(!j.n?'You left it silent, and that is fine. Try two or three notes next time.':`You played about ${j.n} notes${j.home?`, and you came home to ${root}`:`. Next time, try to land on ${root}`}. That is improvising.`)}else await say('That is improvising. It is how your own songs start.')}
+async function look(u){part(4);figure(null);$('tsay').textContent='Last thing. What was hardest today?';const L=[...new Set(R.log.map(x=>x.name))].slice(0,5),h=await choose([...L,'Nothing much']);const hard=L[h]||'';$('tsay').textContent='When will you play next?';const w=['Tomorrow morning','Tomorrow afternoon','Tomorrow evening','Another day'],v=await choose(w);
+ const good=R.log.filter(x=>x.done==='pass'),fastest=[...good].sort((a,b)=>(b.bpm||0)-(a.bpm||0))[0],first=hard||(R.log[0]||{}).name||'';saveSession(fastest?fastest.name+(fastest.bpm?` at ${fastest.bpm} bpm`:''):'',hard);st.next=`${first}${first?', ':''}${w[v].toLowerCase()}`;st.nextAt=now();changed();
+ await say(`${good.length?`Today you got ${good.length} thing${good.length>1?'s':''} clean${fastest&&fastest.bpm?`, the fastest at ${fastest.bpm}`:''}.`:'Today was hard work, and that counts.'}${first?` Next time we start with ${first}.`:''}`)}
+const saveSession=(win,hard)=>{const at=now(),min=Math.max(1,Math.round((performance.now()-R.t0)/60000));st.sessions[R.id]={date:today(),min,win:win.slice(0,200),hard:hard.slice(0,200),at}};
+
+/* finding the right level */
+async function checkLevel(){let l=lvl(),up=0;await say('Before we start, two short things, so I begin in the right place.');for(;;){let ok=0,one=0;for(const id of GC.CHECK[l]){const s=await exercise(GC.EX[id],{check:true});if(s.done==='pass'){ok++;one++}else if(s.done==='shaky')ok++}
+  const i=GT.LEVELS.indexOf(l);if(ok===0&&i&&!up){$('tsay').textContent=`Those two came apart, and that is useful to know. I suggest starting at ${LT[GT.LEVELS[i-1]][0].toLowerCase()}. You will move up fast if it is easy.`;if(!await choose([`Start at ${LT[GT.LEVELS[i-1]][0].toLowerCase()}`,`Stay at ${LT[l][0].toLowerCase()}`]))level(GT.LEVELS[i-1]);return}
+  if(ok===2&&one){if(up)level(l);if(i<3){await say('That is comfortable for you. Let me try you on something harder.');l=GT.LEVELS[i+1];up++;continue}}
+  await say(`${LT[lvl()][0]} is the right place to start.`);return}}
+const level=l=>{st.level=l;st.levelAt=now();changed();applyLevel()};
+async function levelUp(){const i=li();if(i>2)return;const n=GT.LEVELS[i+1],nm=LT[n][0].toLowerCase();await say(`You have finished every lesson in this level. Two short things, and we see if you are ready for ${nm}.`);let ok=0;for(const id of GC.CHECK[n])if((await exercise(GC.EX[id],{check:true})).done!=='miss')ok++;if(ok){level(n);await say(`You are ready. From the next lesson you are at ${nm}.`)}else{$('tsay').textContent=`Not quite yet. I would go through these lessons once more, a little faster. Or we can go up anyway.`;if(await choose(['Once more, faster',`Go up to ${nm}`]))level(n)}}
+
+const PARTS=['Tune up','Remember','Something new','Make music','Look back'];
+const part=i=>{$('tparts').innerHTML=PARTS.map((p,k)=>`<i class="${k<i?'done':k===i?'now':''}"></i>`).join('');$('tpart').textContent=PARTS[i]};
+async function lesson(mic){if(R)R.stop=true;const me=R={log:[],t0:performance.now(),id:'s'+now(),mic:false,next:false};audio();$('lhome').hidden=true;$('first').hidden=true;$('lrun').hidden=false;document.body.classList.add('running');$('lend').hidden=true;$('tpause').textContent='Pause';$('tbtns').innerHTML='';part(0);figure(null);$('tsay').textContent='One moment.';state('talk','Your teacher');scrollTo(0,0);if(navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>{me.lock=w}).catch(()=>{});
+ try{if(mic){try{sessionStorage.setItem('gt-resume','1')}catch{}me.mic=await micOn();guard();if(!me.mic){$('tsay').textContent='I cannot hear you here: this app or browser did not give me the microphone. If it just asked you, allow it and try again. In the Claude phone app, open this page in Safari or Chrome instead.';const v=await choose(['Try the microphone again','Go on, I will tell you how it went']);if(!v)return lesson(true)}try{sessionStorage.removeItem('gt-resume')}catch{}}
+  const isNew=!Object.keys(st.sessions).length,ses=Object.values(st.sessions).sort((a,b)=>b.at-a.at)[0];
+  if(ses&&ses.hard==='stopped early'){$('tsay').textContent='Last time you stopped because something hurt. How is it now?';if(await choose(['It feels normal','It still hurts'])){me.rest=true;await say('Then no playing today. We train your ears instead. If it does not settle in a day or two, please see a doctor or physiotherapist.');const{unit}=GC.unitOf(st,lvl());me.mic=false;micOff();await earTime(unit);await earTime(unit);saveSession('ear training','stopped early');changed();return finish(null)}}
+  await say(isNew?'Hello. I am your guitar teacher. I show you something, you play it, and I listen and tell you what I heard. Just keep the guitar in your hands.':'Welcome back. Guitar in your hands, and I will lead.');await tuning();part(1);
+  if(isNew){await say('Sore fingertips are normal. If anything hurts sharply, tingles or goes numb, stop and press It hurts.');if(lvl()!=='never')await checkLevel()}
+  const{unit,i,of,again}=GC.unitOf(st,lvl()),old=GC.dueEx(st,today(),[...unit.items,unit.song]);if(!isNew){await say('Warm up first. Play your open strings, slowly and as softly as they still sound clear.');state('you','Easy and soft');if(!fast())await wait(20000);if(old.length)for(const e of old)await exercise(e,{review:true})}
+  part(2);figure(null);await say(`${again?'Again, a little faster':`Lesson ${i+1} of ${of}`}: ${unit.title}. ${unit.why}`);
+  for(const id of unit.items){const e=GC.EX[id],s=st.skills[GC.skillKey(e)];if(s&&!s.gone&&!s.hard&&s.last===today()&&!again){await say(`${e.name}: you did that already today.`);continue}await exercise(e)}
+  const mix=Object.entries(st.skills).filter(([k,s])=>!s.gone&&!s.hard).map(([k])=>GC.exOf(k)).filter(e=>e&&e.kind!=='notes'&&![...unit.items,unit.song,...old.map(x=>x.id)].includes(e.id));if(mix.length&&!isNew){await say('Now one from before, to keep it fresh.');await exercise(pickOne(mix),{review:true})}
+  part(3);await exercise(GC.EX[unit.song]);await earTime(unit);await jam(unit);
+  const tried=me.log.filter(x=>[...unit.items,unit.song].some(k=>GC.EX[k].name===x.name)),lost=tried.filter(x=>x.done==='miss').length,passed=lost*2<=tried.length;await look(unit);
+  if(passed){st.units[unit.id]={at:now()};changed();if(!again&&GC.COURSE[lvl()].every(u=>st.units[u.id])){await levelUp()}}else await say('We go through this lesson once more next time. That is how it sticks.');
+  finish(passed)}
+ catch(x){if(x!==STOP&&x!==MOVE){console.error(x);if(R===me){$('tsay').textContent='Something went wrong on this page. Your progress is saved. Start the lesson again.';finish(null)}}else if(x===MOVE&&R===me)finish(null)}
+ finally{if(me.lock)me.lock.release().catch(()=>{})}}
+function finish(){const{unit,i,of,again}=GC.unitOf(st,lvl());hush();micOff();quietVoice();state('talk','Lesson finished');$('tbtns').innerHTML='';figure(null);$('lend').hidden=false;$('lendt').textContent=`Next: ${again?'':`lesson ${i+1} of ${of}, `}${unit.title}. ${unit.why}`;R.over=true;home()}
+function leave(){if(!R)return;R.stop=true;R=null;hush();quietVoice();micOff();$('lrun').hidden=true;home()}
+function home(){const run=!!R&&!$('lrun').hidden;document.body.classList.toggle('running',run);$('lhome').hidden=run||!st.level;$('first').hidden=run||!!st.level||$('v-lesson').hidden;if(!st.level)return;const{unit,i,of,again}=GC.unitOf(st,lvl());$('hl').textContent=`${LT[lvl()][0]}, ${again?'round again':`lesson ${i+1} of ${of}`}`;$('ht').textContent=unit.title;$('hw').textContent=unit.why;$('hn').textContent=st.next?'You said: '+st.next+'.':'';$('hv').checked=voiceOn();
+ $('path').innerHTML=GT.LEVELS.map(l=>`<li class="${l===lvl()?'cur':''}"><b>${LT[l][0]}</b><ol>${GC.COURSE[l].map(u=>`<li class="${st.units[u.id]?'done':l===lvl()&&u.id===unit.id?'now':''}">${u.title}${st.units[u.id]?' <span>done</span>':''}</li>`).join('')}</ol></li>`).join('')}
+const pause=on=>{if(!R||R.over||R.paused===on)return;R.paused=on;$('tpause').textContent=on?'Go on':'Pause';if(on){if(R.playing)R.broke=true;if(ac)ac.suspend();quietVoice();if(tts)try{tts.stop()}catch{}state('talk','Paused')}else{if(ac)ac.resume();if(R.broke)R.next=true;state('talk','Your teacher')}};
+$('tpause').onclick=()=>pause(!R.paused);$('tnext').onclick=()=>{if(R){if(R.paused)pause(false);R.next=true}};
+$('hurt').onclick=()=>{if(!R)return;const id=R.id;saveSession('','stopped early');changed();R.stop=true;R={log:[],t0:performance.now(),id,over:true};hush();quietVoice();micOff();if(ac)ac.resume();$('menu').hidden=true;$('tbtns').innerHTML='';$('tdots').innerHTML='';figure(null);state('talk','Stop here');$('tsay').textContent='Put the guitar down. No more playing today. If the pain, tingling or numbness comes back, or lasts more than a day or two, please see a doctor or physiotherapist. Your progress is saved.';$('lend').hidden=false;$('lendt').textContent='Next time I will ask how it feels before we play.';$('more').hidden=true};
+$('tmore').onclick=()=>{$('menu').hidden=!$('menu').hidden};$('mslow').onclick=()=>{R.slow=true;$('menu').hidden=true;if(R.playing){R.broke=true;R.next=true}};$('mmove').onclick=()=>{$('menu').hidden=true;R.move=true};$('mend').onclick=()=>{$('menu').hidden=true;if(R.log.length&&!R.over){saveSession('','');changed()}leave()};
+$('mask').onclick=()=>{$('menu').hidden=true;pause(true);$('askbox').hidden=false;$('askq').focus()};$('askx').onclick=()=>{$('askbox').hidden=true;$('aska').textContent='';pause(false)};
+$('askf').onsubmit=async e=>{e.preventDefault();const q=$('askq').value.trim();if(!q||!ask)return;$('aska').textContent='Thinking…';try{const r=await ask([{role:'user',content:`You are a patient guitar teacher in the middle of a lesson with a student at the level "${LT[lvl()][0]}". On the screen: "${$('tsay').textContent}". Recent results: ${R.log.map(x=>x.name+' '+x.done).join(', ')||'none yet'}. Answer the question in at most 70 plain words, with no formatting and one tip at most. You cannot see the student. If they mention pain, tingling or numbness, tell them to stop playing. Never write out tabs, chords or lyrics of a copyrighted song.\n\nQuestion: ${q}`}],{cache:false,onText:({text})=>{$('aska').textContent=text}});$('aska').textContent=r.text;$('askq').value=''}catch(x){$('aska').textContent=x&&x.code==='rate_limited'?'Too many questions just now. Try again in a minute.':'I could not answer that here. Ask in your Claude chat instead.'}};
+$('lgo').onclick=()=>lesson(true);$('lquiet').onclick=()=>lesson(false);$('again').onclick=()=>{$('more').hidden=false;lesson(true)};$('enough').onclick=()=>{$('more').hidden=false;R.stop=true;R=null;$('lrun').hidden=true;home();scrollTo(0,0)};
+$('hv').onchange=e=>{st.prefs={...st.prefs,voice:e.target.checked};st.prefsAt=now();changed()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&R&&!R.over)pause(true)});
+
 /* pages */
-const VIEWS=['metronome','notes','chords','ear','tuner','practice'];
-function route(){let h=location.hash.slice(1);const m=/^level-(\w+)$/.exec(h);if(m&&GT.LEVELS.includes(m[1])){if(st.level!==m[1])setLevel(m[1]);h='practice'}if(!VIEWS.includes(h))h=st.level?'practice':'metronome';for(const v of VIEWS)$('v-'+v).hidden=v!==h;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h!=='tuner'){if(stream)micStop();clearInterval(refT)}if(h==='notes')drawN(N.ans);if(h==='chords')drawS();scrollTo(0,0)}
+const VIEWS=['lesson','metronome','notes','chords','ear','tuner','practice'];
+function route(){let h=location.hash.slice(1);const m=/^level-(\w+)$/.exec(h);if(m&&GT.LEVELS.includes(m[1])){if(st.level!==m[1])setLevel(m[1]);h='lesson'}if(!VIEWS.includes(h))h='lesson';if(h!=='lesson'&&R)leave();document.body.classList.toggle('inlesson',h==='lesson');$('sw').textContent=h==='lesson'?'Practice tools':'Back to my lesson';$('sw').href=h==='lesson'?'#metronome':'#lesson';for(const v of VIEWS)$('v-'+v).hidden=v!==h;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h!=='tuner'){if(stream)micStop();clearInterval(refT)}if(h==='notes')drawN(N.ans);if(h==='chords')drawS();home();if(h!=='lesson')scrollTo(0,0)}
 addEventListener('hashchange',route);let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{drawN(N.ans);drawS()},150)});
 const FIELDS=['fwin','fhard','fnext','sname','sgoal','imp','chn'],hot=window.claude&&window.claude.hot;
-function start(d={}){applyLevel();if(d.f)FIELDS.forEach((i,n)=>{$(i).value=d.f[n]||''});if(d.bpm)setBpm(d.bpm);if(d.T&&d.T.done){$('tlen').value=d.T.len;T.p=plan();T.i=d.T.i;T.left=d.T.left;T.done=d.T.done;$('tstart').textContent='Go on';tDraw()}route();draw();connect()}
+function start(d={}){applyLevel();if(d.f)FIELDS.forEach((i,n)=>{$(i).value=d.f[n]||''});if(d.bpm)setBpm(d.bpm);if(d.T&&d.T.done){$('tlen').value=d.T.len;T.p=plan();T.i=d.T.i;T.left=d.T.left;T.done=d.T.done;$('tstart').textContent='Go on';tDraw()}route();draw();connect();let again=false;try{again=sessionStorage.getItem('gt-resume');sessionStorage.removeItem('gt-resume')}catch{}if(again&&st.level&&!R){$('hn').textContent='If you allowed the microphone just now, press Start and we begin.'}}
 if(hot&&hot.snapshot)hot.snapshot(()=>({f:FIELDS.map(i=>$(i).value),bpm:M.bpm,T:{i:T.i,left:T.left,done:T.done,len:$('tlen').value}}));
 if(hot&&hot.ready)hot.ready(d=>start(d||{}));else start(hot&&hot.data||{});
 </script>

@@ -35,7 +35,7 @@ Combine to save time: "Hum the last note, then make up an ending that lands on i
 
 ## 1. Warm up (R18)
 
-One message, two easy minutes. Tune first (Guitar Studio, **Tune**, or any tuner). Then slow single notes or a chord they already own, played as softly as it will still sound clear. Shake the hands loose. Remind them once: sore fingertips are normal; sharp pain, tingling or numbness means stop.
+One message, two easy minutes. Tune first (Guitar Teacher page, **Tune**, or any tuner). Then slow single notes or a chord they already own, played as softly as it will still sound clear. Shake the hands loose. Remind them once: sore fingertips are normal; sharp pain, tingling or numbness means stop.
 
 ## 2. Review (R2, R3, R4, R10)
 
@@ -66,7 +66,7 @@ Save the new skill before this part starts: name, tempo, and what was hard.
 
 - Offer two choices ("the slow minor one or the bouncy one?") and let them pick.
 - Put today's new thing into the tune straight away.
-- Include one minute of ear work (Guitar Studio, **Ear**, or by humming): hum it, find a note by ear, guess major or minor.
+- Include one minute of ear work (Guitar Teacher page, **Ear**, or by humming): hum it, find a note by ear, guess major or minor.
 - Include one minute with no right answer: make up a rhythm, an ending, or a four-note answer to a four-note question.
 
 ## 5. Look back (R16, R17)
