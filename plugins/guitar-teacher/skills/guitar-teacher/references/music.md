@@ -45,6 +45,10 @@ e|-0-1-3-1-|-0-3-1-0-|
 
 **Slow Tide** (Em and Am, 60 bpm, four strums each): `Em | Em | Am | Am`, round and round. Let the last strum of each bar be the quietest. To improvise over it: open strings 1 and 2 and fret 3 on both (E, G, B, D).
 
+**Open Road** (G, D, Em and C, 50 to 72 bpm, four strums each): `G | D | Em | C`, round and round. Start moving on beat 4.
+
+**Winter Road** (beginner, 60 bpm, four strums each): `Am | Dm | E | Am`. From E to Am the whole shape moves over by one string.
+
 **Porch Light** (beginner, 70 bpm): `D | A | Em | A`, then `D | A | E7 | A`. Down strums first, then down, down-up, down-up.
 
 **Kitchen Blues** (twelve bars, swing, 80 bpm): `A7 A7 A7 A7 | D7 D7 A7 A7 | E7 D7 A7 E7`. The last E7 sends you back to the top.

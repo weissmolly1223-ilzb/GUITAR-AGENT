@@ -1,0 +1,25 @@
+# Puts the lesson page on GitHub Pages, so people can try it without installing anything.
+# Runs only by hand: Actions > Try it page > Run workflow. First choose Settings > Pages > Source: GitHub Actions.
+name: Try it page
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: mkdir site && cp plugins/guitar-teacher/skills/guitar-teacher/assets/guitar-studio.html site/index.html && cp plugins/guitar-teacher/skills/guitar-teacher/LICENSE*.txt site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with: { path: site }
+      - id: pages
+        uses: actions/deploy-pages@v4

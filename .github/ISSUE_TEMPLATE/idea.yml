@@ -1,0 +1,13 @@
+name: An idea
+description: A lesson, an exercise or anything that would make it better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes: { label: Your idea, description: "What would you like to learn or do, and what is missing now?" }
+    validations: { required: true }
+  - type: dropdown
+    id: level
+    attributes:
+      label: Who is it for?
+      options: [Never played, Beginner, Intermediate, Advanced, Everyone]

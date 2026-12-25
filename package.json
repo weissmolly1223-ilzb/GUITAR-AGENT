@@ -1,0 +1,15 @@
+{
+  "name": "guitar-agent",
+  "version": "3.2.0",
+  "private": true,
+  "description": "Tests and build steps for the Guitar Teacher skill",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "python3 tools/build_page.py",
+    "zip": "python3 tools/build_zip.py",
+    "test": "node --test tests/core.test.js tests/skill.test.js tests/course.test.js",
+    "test:page": "node tests/chat.test.js && node tests/access.test.js"
+  },
+  "devDependencies": { "axe-core": "4.14.1", "playwright": "1.63.0" }
+}

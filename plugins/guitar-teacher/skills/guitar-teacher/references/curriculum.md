@@ -10,23 +10,27 @@ Tunes and exercises are named here and written out in `music.md`.
 
 | Level | Use | Explain first, or avoid |
 |---|---|---|
-| Never played | thick string, thin string, fret, press, pluck, strum, beat | Avoid: triad, interval, voicing, position. Number strings only after they can find them. |
+| Never played | thick string, thin string, fret, press, pluck, strum, beat | Avoid: triad, interval, voicing, position. Say both the number and the name of a string: "string 1, the thinnest". |
 | Beginner | string numbers, chord names, down and up strum, bpm, bar | Explain: root, scale, major and minor |
 | Intermediate | barre, root, scale, key, position, chord numbers (I, IV, V) | Explain: CAGED, modes, chord tones |
 | Advanced | voicing, voice leading, extensions, guide tones, modes, subdivision | Little needs explaining. Skip basics unless asked. |
 
 ## Level 0: Never played
 
-Goal: play a real tune and two-chord songs, and want to come back tomorrow. 50 bpm. Ten minutes.
+Goal: read and play a few notes, know seven chords, strum in time and play whole songs. 50 bpm. Ten minutes. The order is the one the method books share: the guitar, notes, chords, strumming, songs. It matches the first six lessons on the lesson page.
+
+**Every lesson teaches several things that belong together**, never one note or one chord on its own. For each note and chord say the finger, the string, the fret and the note name, and show tab. Show a shape once per lesson.
 
 | Unit | Technique | Chords | Rhythm | Fretboard | Ear | Theory in context | Real music |
 |---|---|---|---|---|---|---|---|
-| 0.1 First sounds | Hold the guitar, tune, pluck, press just behind the fret | none | Four even plucks, counting aloud | Thickest to thinnest: E A D G B E | Higher or lower? | A fret closer to the body sounds higher | "First Steps" on one string |
-| 0.2 First chord | Curved fingers, thumb behind the neck | Em | Four slow down strums | Open strings by name | Same or different? | A chord is several notes at once | "Slow Tide" with Em only |
-| 0.3 First change | Lift fingers just a little | Asus2 or Am, Em to Am | Strum on 1, change on 4 | Notes on string 1, frets 0 to 3 | Does it feel finished? | Songs move away from home and come back | "Slow Tide", both chords |
-| 0.4 First tune | One finger per fret | Small G and small C | Count 1 2 3 4 while playing | Notes on string 2, frets 0 to 3 | Hum a note, then find it | A tune is steps and jumps | "Ode to Joy" on two strings |
+| 0.1 Meet your guitar | Hold the guitar, tune, finger numbers, press right behind the fret | none | Four even plucks, counting aloud | String names. E, F, G on string 1 | Higher or lower? | A fret closer to the body sounds higher | "First Steps" |
+| 0.2 Eight notes | One finger per fret | none | Notes of one, two and one and a half beats | B, C, D on string 2. G, A on string 3 | Hum a note, then find it | Lines and spaces, and how tab shows the same thing | "Ode to Joy" |
+| 0.3 Three chords | Curved fingers, thumb behind the neck, move fingers together | Em, Am, E | One strum, ring for four beats, change | Pluck each string of a chord and name it | Does it feel finished? | A chord is several notes at once | Em, Am, E, Am, one strum each |
+| 0.4 Strumming | Swing from the elbow, loose wrist. Muted strings first | Em, Am | Down on 1 2 3 4, then up on the "ands". The arm never stops | Aim for the thin strings on the way up | Even or uneven? | Four beats make a bar | "Slow Tide" |
+| 0.5 A and D | Squeeze three fingers into one fret | A, D, Em | Change on every bar | Where each chord starts: string 5 or string 4 | Bright or dark? | Songs leave home and come back | "Porch Light", first line |
+| 0.6 G, C and a whole song | Arch over to string 6, lead with the finger that has furthest to go | G, C, D, Em | Four strums each, then down and up | Which strings to leave out | Hear when the chord changes | Four chords make hundreds of songs | "Open Road" |
 
-**Ready for beginner:** Em to Am in time at 60 bpm, twice round, with at most one dead string. "Ode to Joy" without looking it up.
+**Ready for beginner:** "Open Road" in time at 60 bpm, twice round, with at most one dead string. "Ode to Joy" without looking it up.
 
 ## Level 1: Beginner
 

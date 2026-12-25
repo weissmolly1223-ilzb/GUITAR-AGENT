@@ -5,6 +5,8 @@
 <title>Guitar Teacher</title>
 <meta name="claude:search" content="A guitar teacher in the form of a chat. It asks your level and teaches lessons from never played to advanced with finger lists, chord pictures, sheet music, tab and sound. It has a tuner, an animated strumming hand and a chord finder, listens through the microphone while you play, and answers any question you type. Red header, one conversation. Also called a guitar chatbot, guitar course or guitar lessons app.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="A guitar teacher you chat with. Lessons with finger lists, sheet music and tab, a tuner, and a microphone that hears what you play.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c4321f'/%3E%3Cpath d='M8 6v20M13.3 6v20M18.6 6v20M24 6v20M6 12h20M6 20h20' stroke='%23fff' stroke-width='1.6'/%3E%3Ccircle cx='13.3' cy='16' r='3.6' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
 <style>
 /*CSS*/
@@ -12,8 +14,10 @@
 </head>
 <body>
 <header><div><h1>Guitar Teacher</h1><button id="miclive" hidden aria-label="Microphone is on. Turn it off"><i></i><span>Mic on</span></button><button id="bbook">Chords</button><button id="btune">Tuner</button><button id="bmenu">Lessons</button></div></header>
-<div id="where" hidden><span id="wt"></span><i aria-hidden="true"><b id="wb"></b></i></div>
-<main id="chat" role="log" aria-live="polite" aria-label="Conversation with your teacher" tabindex="-1"></main>
+<main>
+<section id="where" aria-label="Where you are" hidden><span id="wt"></span><i aria-hidden="true"><b id="wb"></b></i></section>
+<div id="chat" role="log" aria-live="polite" aria-label="Conversation with your teacher" tabindex="0"></div>
+</main>
 <footer><div id="chips" role="group" aria-label="Quick answers"></div>
 <form id="f"><textarea id="q" rows="1" maxlength="1000" aria-label="Write to your teacher" placeholder="Ask me anything"></textarea><button class="go" id="send">Send</button></form></footer>
 <dialog id="book" aria-labelledby="bkh"><div class="pan">

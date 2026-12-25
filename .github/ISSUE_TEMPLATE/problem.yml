@@ -1,0 +1,28 @@
+name: Something went wrong
+description: It misheard you, a lesson is wrong or unclear, or something is broken
+labels: [bug]
+body:
+  - type: markdown
+    attributes: { value: "Everyone can read this. Please leave out private details and your progress code." }
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem?
+      options: ["It did not hear me, or heard the wrong thing", A lesson is wrong or confusing, The tuner, Something on the page is broken, Installing it, Something else]
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: "The lesson and exercise, what you played, and what it said." }
+    validations: { required: true }
+  - type: input
+    id: device
+    attributes: { label: Device and browser, placeholder: "iPhone 15, Safari" }
+    validations: { required: true }
+  - type: input
+    id: guitar
+    attributes: { label: Guitar, placeholder: "Acoustic with steel strings, phone on the table" }
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did you use it?
+      options: [claude.ai in a browser, Claude desktop app, Claude phone app, Claude Code, The page on its own]
