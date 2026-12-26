@@ -69,7 +69,7 @@ Everything works except free questions: without Claude the page can answer only 
 
 ## Songs
 
-All music in here is original or in the public domain. It does not write out tabs, chords or lyrics of copyrighted songs. It teaches the technique you need, so you can use a licensed songbook.
+All music in here is original or in the public domain. It does not write out tabs, chords or lyrics of copyrighted songs. It teaches the technique you need, so you can use a licensed songbook. Several original songs use the chord progressions that turn up across popular music, so what you learn carries straight over to songs you know.
 
 ## Why it teaches this way
 

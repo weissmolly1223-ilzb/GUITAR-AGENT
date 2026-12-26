@@ -1,5 +1,12 @@
 # Changes
 
+## 3.3.0
+
+- It says why a note was wrong, not only that it was: one fret too high or too low, a string that rang open because the finger did not press, or a pressed string that should ring open.
+- After a slip in a tune, "Just that part" practices the three notes around it, then goes back to the whole tune.
+- The first three lessons are shorter and start with playing. Details such as how to read sheet music sit behind "Explain more".
+- Two new original songs on chord progressions found in a great many popular songs: Sunday Drive (E minor, C, G, D) and Jukebox Night (G, E minor, C, D).
+
 ## 3.2.0
 
 - Lessons in plain chat follow the same plan as the lesson page: notes, chords, strumming, songs. They say where every finger goes, tune once a day, and pause only when there is something to play.

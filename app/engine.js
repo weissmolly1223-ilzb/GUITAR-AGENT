@@ -28,18 +28,21 @@ const chordScore=(chroma,name)=>cos(chroma,template(chord(name).frets));
 const chord=n=>{const c=GT.CHORDS.find(c=>c.name===n);if(!c)throw Error('no chord '+n);return c};
 // Free time: were the right notes heard, in the right order?
 const judgeFree=(heard,want)=>{const n=heard.length,m=want.length,L=Array.from({length:n+1},()=>new Array(m+1).fill(0)),eq=(h,w)=>h.pcs.includes(GT.mod(w,12));for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)L[i][j]=eq(heard[i-1],want[j-1])?L[i-1][j-1]+1:Math.max(L[i-1][j],L[i][j-1]);
- const got=new Array(m).fill(false);let i=n,j=m;while(i&&j){if(eq(heard[i-1],want[j-1])&&L[i][j]===L[i-1][j-1]+1){got[j-1]=true;i--;j--}else if(L[i-1][j]>=L[i][j-1])i--;else j--}
- const missed=got.map((g,k)=>g?-1:k).filter(k=>k>=0);return{ok:!missed.length||(m>=8&&missed.length<=1),got,missed,extra:n-got.filter(Boolean).length,total:m,heard:n}};
+ const got=new Array(m).fill(false),at=new Array(m).fill(-1);let i=n,j=m;while(i&&j){if(eq(heard[i-1],want[j-1])&&L[i][j]===L[i-1][j-1]+1){got[j-1]=true;at[j-1]=i-1;i--;j--}else if(L[i-1][j]>=L[i][j-1])i--;else j--}
+ const missed=got.map((g,k)=>g?-1:k).filter(k=>k>=0),near={};
+ // what was heard in place of each missed note: the unmatched notes between its matched neighbors, in order
+ for(const k of missed){let p=k-1;while(p>=0&&at[p]<0)p--;let q=k+1;while(q<m&&at[q]<0)q++;const lo=p>=0?at[p]+1:0,hi=q<m?at[q]:n,h=heard[lo+(k-p-1)];if(h&&lo+(k-p-1)<hi)near[k]=h.midi;else if(n){const g=heard[Math.min(n-1,Math.round(k*(n-1)/Math.max(1,m-1)))];if(!eq(g,want[k]))near[k]=g.midi}}
+ return{ok:!missed.length||(m>=8&&missed.length<=1),got,missed,near,extra:n-got.filter(Boolean).length,total:m,heard:n}};
 // In time: a steady delay between player, room and microphone is measured and forgiven. Uneven playing is not.
 const judgeTimed=(heard,ev,bpm,need=.85)=>{const beat=60/bpm,gaps=ev.slice(1).map((e,i)=>e.t-ev[i].t),tol=Math.min(.17*beat,.4*Math.min(...gaps,9)),max=Math.min(.32,.4*beat);
  const match=off=>{let k=0,used=new Set(),hit=[];for(const e of ev){let b=-1,bd=tol;for(let i=k;i<heard.length;i++){const d=Math.abs(heard[i].t-e.t-off);if(d<bd&&!used.has(i)){bd=d;b=i}if(heard[i].t>e.t+off+tol)break}if(b>=0){used.add(b);k=b+1}hit.push(b)}return hit};
  let best=null,score=-1;for(let o=-.06;o<=max;o+=.01){const h=match(o),s=h.filter(x=>x>=0).length-h.reduce((a,x,i)=>a+(x>=0?Math.abs(heard[x].t-ev[i].t-o):0),0)*.5;if(s>score){score=s;best=h}}
  const hits=best.filter(x=>x>=0).length,late=best.map((x,i)=>x<0?i:-1).filter(i=>i>=0);
- const wrong=[];ev.forEach((e,i)=>{if(e.midi!=null&&best[i]>=0&&!heard[best[i]].pcs.includes(GT.mod(e.midi,12)))wrong.push(i)});
+ const wrong=[],near={};ev.forEach((e,i)=>{if(e.midi!=null&&best[i]>=0&&!heard[best[i]].pcs.includes(GT.mod(e.midi,12))){wrong.push(i);near[i]=heard[best[i]].midi}});
  const names=[...new Set(ev.map(e=>e.chord).filter(Boolean))],bars={};ev.forEach((e,i)=>{if(e.chord&&best[i]>=0){const c=heard[best[i]].chroma,b=bars[e.bar]??={name:e.chord,s:{}};for(const n of names)b.s[n]=(b.s[n]||0)+chordScore(c,n)}});
  const badBars=Object.entries(bars).filter(([,b])=>names.length>1?b.s[b.name]<Math.max(...Object.values(b.s))-.001:false).map(([k,b])=>({bar:+k,name:b.name}));
  let pace=null;const hg=heard.slice(1).map((h,i)=>h.t-heard[i].t).sort((a,b)=>a-b),wg=[...gaps].sort((a,b)=>a-b);if(hg.length>=3&&Math.abs(heard.length-ev.length)<=2){const r=(heard[heard.length-1].t-heard[0].t)/(heard.length-1)/((ev[ev.length-1].t-ev[0].t)/(ev.length-1));pace=r<.95?'fast':r>1.05?'slow':null}
- const nb=Object.keys(bars).length;return{ok:hits>=need*ev.length&&wrong.length<=(1-need)*ev.length&&badBars.length<=(nb>=4?.25*nb:0),hits,total:ev.length,late,wrong,badBars,pace,heard:heard.length}};
+ const nb=Object.keys(bars).length;return{ok:hits>=need*ev.length&&wrong.length<=(1-need)*ev.length&&badBars.length<=(nb>=4?.25*nb:0),hits,total:ev.length,late,wrong,badBars,pace,near,heard:heard.length}};
 
 /* ---------- the course ---------- */
 const N=s=>s.split(' ').map(x=>{const[a,b]=x.split(':').map(Number);return[6-a,b]}); // "string:fret"
@@ -63,6 +66,7 @@ notes('eight','Eight notes in a row','3:0 3:2 2:0 2:1 2:3 1:0 1:1 1:3','From G u
 play('ring3','Three chords, one strum each','Em | Am | E | Am','One slow strum for each chord. Let it ring while you count to four, and use that time to move.','Start moving on beat 3, so your fingers are down in time.',50,60,{pat:[0],song:1});
 play('eighths','Down and up, evenly','Em | Em','Down on the numbers and up on the ands. Your arm swings at one steady speed.','Say the count out loud, and brush only the thin strings on the way up.',50,66,{pat:[0,.5,1,1.5,2,2.5,3,3.5],hand:1});
 play('road','Open Road','G | D | Em | C','Four down strums on each chord. This order of chords is in hundreds of songs.','Start moving on beat 4, even if that strum is messy.',50,72,{song:1});
+play('sunday','Sunday Drive','Em | C | G | D','The chords of Open Road in a new order. This order is behind a long list of pop hits.','Start moving on beat 4. Make the first strum of each bar the loudest.',50,72,{song:1});
 notes('low','Notes on the three low strings','6:0 6:1 6:3 5:0 5:2 5:3 4:0 4:2 4:3','E, F, G, then A, B, C, then D, E, F.','Say each note name before you play it.');
 pick('dm','The D minor chord','Dm','Four strings, starting from string 4.','Stand the index on its tip so it does not lean on string 2.');
 play('winter','Winter Road','Am | Dm | E | Am','Four strums on each chord. A minor to E is one shape moving over by one string.','Get the first finger down on beat 1 and let the others follow.',60,80,{song:1});
@@ -86,6 +90,7 @@ notes('scar','Scarborough Fair','3:2 3:2 1:0 1:0 1:0 2:0 2:1 2:0 3:2','The openi
 notes('empent','E minor pentatonic','6:0 6:3 5:0 5:2 4:0 4:2 3:0 3:2 2:0 2:3 1:0 1:3','Five notes, over and over, that all fit with E minor.','Two notes on each string. Think in pairs.',64,96);
 pick('fmaj7','The F major 7 chord','Fmaj7','A first step to the big F chord. Four strings, starting from string 4.','Keep string 1 open and clear.');
 play('campfire','Four-chord song','G | D | Em | C','One bar each, down and up strums. Keep your hand swinging the whole time.','Strum lighter and let the hand swing like a pendulum.',64,88,{pat:DU,song:1});
+play('jukebox','Jukebox Night','G | Em | C | D','The classic 1950s order of chords, with your down and up pattern. Swing it gently.','Keep the arm swinging through the change, and land on beat 1.',64,88,{pat:DU,song:1});
 play('du','Down and up on E minor','Em | Em','Down on every number, and up on the and after 2 and after 4. Your arm never stops swinging.','Keep the arm swinging, even on the up you do not play.',54,80,{pat:DU,hand:1});
 // intermediate
 pick('fsmall','Small F','F','Only the four thinnest strings. Your index lies flat across strings 1 and 2.','Roll the index slightly onto its side.',{only:[2,3,4,5]});
@@ -126,13 +131,19 @@ const length=(e,bpm)=>e.kind==='strum'?e.chords.length*4*60/bpm:((e.dur?e.dur.re
 const where=([s,f])=>`string ${6-s}, ${f?'fret '+f:'open'}`;
 const spoken=n=>n.replace(/ \(.*/,'').replace('maj7',' major 7').replace(/^([A-G][♯♭]?)m7♭5$/,'$1 half-diminished').replace(/^([A-G][♯♭]?)m7$/,'$1 minor 7').replace(/^([A-G][♯♭]?)m$/,'$1 minor').replace('♯',' sharp ').replace('♭',' flat ').replace(/ +/g,' ').trim();
 // One thing to say about what was heard. Never more than one correction.
+// Why a note came out wrong, from the pitch heard instead: one fret off, the open string (finger not pressing), or another string.
+const why=([s,f],h)=>{if(h==null)return'';const w=GT.midi(s,f),d=GT.mod(h-w,12),open=GT.mod(GT.midi(s,0),12)===GT.mod(h,12);
+ if(!f&&d)return`At ${where([s,f])} I heard a pressed note. Lift your finger so that string rings open.`;
+ if(f&&open)return`At ${where([s,f])} I heard the open string, so your finger was not pressing it down. Press firmly, just behind the metal bar.`;
+ if(d===1||d===11)return`At ${where([s,f])} I heard a note one fret too ${d===1?'high':'low'}. Check which fret your finger is behind.`;
+ return`At ${where([s,f])} I heard a different note. Check that your finger is on string ${6-s}.`};
 const coach=(e,r,stage)=>{if(!r.heard)return{text:'I did not hear the guitar that time. Play a bit louder, or bring this device closer.',quiet:true};
- if(stage.free){if(r.ok)return{text:e.kind==='pick'?(r.missed.length?`${r.total-r.missed.length} of ${r.total} strings rang.`:`All ${r.total} strings rang.`):(r.missed.length?`${r.total-r.missed.length} of ${r.total} notes, in order.`:`All ${r.total} notes, in order.`)};
-  if(r.missed.length>r.total/2)return{text:`I only caught ${r.total-r.missed.length} of ${r.total}. Go slower, one clear note at a time.`};const k=r.missed[0];return{text:e.kind==='pick'?`I did not hear string ${6-e.seq[k][0]} clearly. ${e.fix}`:`I missed the note at ${where(e.seq[k])}. ${e.fix}`,at:k}}
+ if(stage.free){if(r.ok)return{text:e.kind==='pick'?(r.missed.length?`${r.total-r.missed.length} of ${r.total} strings rang.`:`All ${r.total} strings rang.`):(r.missed.length?`${r.total-r.missed.length} of ${r.total} notes, in order. ${why(e.seq[r.missed[0]],r.near&&r.near[r.missed[0]])}`.trim():`All ${r.total} notes, in order.`)};
+  if(r.missed.length>r.total/2){const k=r.missed[0],y=e.kind==='pick'?'':why(e.seq[k],r.near&&r.near[k]);return{text:`I only caught ${r.total-r.missed.length} of ${r.total}. ${y||'Go slower, one clear note at a time.'}`,at:k}}const k=r.missed[0],y=e.kind==='pick'?'':why(e.seq[k],r.near&&r.near[k]);return{text:e.kind==='pick'?`I did not hear string ${6-e.seq[k][0]} clearly. ${e.fix}`:y||`I missed the note at ${where(e.seq[k])}. ${e.fix}`,at:k}}
  if(r.ok)return{text:`${r.hits} of ${r.total} on the beat${r.badBars.length?`. Bar ${r.badBars[0].bar+1} was the untidy one`:''}.`};
  if(r.hits<.85*r.total)return{text:r.pace==='fast'?'You ran ahead of the beat. Breathe out and let it be slower.':r.pace==='slow'?'You fell behind the beat. I will slow it down for you.':`${r.hits} of ${r.total} landed on the beat. ${e.fix}`,at:r.late[0]};
  if(r.badBars.length)return{text:`Your rhythm held. The ${spoken(r.badBars[0].name)} in bar ${r.badBars[0].bar+1} was not clear. ${e.fix}`,at:r.badBars[0].bar};
- return{text:`Your timing held. The note at ${where(e.seq[r.wrong[0]])} came out different. ${e.fix}`,at:r.wrong[0]}};
+ const k=r.wrong[0];return{text:`Your timing held. ${e.seq&&e.seq[k]?why(e.seq[k],r.near&&r.near[k])||`The note at ${where(e.seq[k])} came out different. ${e.fix}`:e.fix}`,at:k}};
 const jamReport=(heard,[root,scale])=>{const ds=GT.SCALES[scale][1].split(' '),p=GT.spell(root,ds).map(GT.pc),inn=heard.filter(h=>h.pcs.some(x=>p.includes(x))).length,last=heard[heard.length-1];return{n:heard.length,inn,home:!!last&&last.pcs.includes(GT.pc(root))}};
-return{BUZZ,DEAD,Ear,judgeFree,judgeTimed,chordScore,chord,EX,COURSE,CHECK,STEP,unitOf,skillKey,exOf,dueEx,stages,begin,after,events,length,coach,jamReport,spoken,where}})();
+return{BUZZ,DEAD,Ear,judgeFree,judgeTimed,chordScore,chord,EX,COURSE,CHECK,STEP,unitOf,skillKey,exOf,dueEx,stages,begin,after,events,length,coach,why,jamReport,spoken,where}})();
 if(typeof module!=='undefined')module.exports=GC;

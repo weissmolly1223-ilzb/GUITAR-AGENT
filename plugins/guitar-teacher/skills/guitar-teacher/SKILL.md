@@ -3,7 +3,7 @@ name: guitar-teacher
 description: Teaches guitar as an ongoing one-to-one course, from never played to advanced, with lessons that adapt to the learner's level, spaced review, a saved progress record, and a chatbot lesson page that leads the whole session. The page explains each step, answers typed questions, tunes the guitar, listens through the microphone, says what it heard, and moves on or slows down. Use whenever someone wants to learn, practice or improve at guitar, asks for a guitar lesson, chord changes, strumming, fingerpicking, barre chords, scales, soloing, fretboard notes, ear training, tuning help or a practice plan, or says "teach me guitar", "next guitar lesson", "continue my guitar lessons", or pastes a guitar progress code. Not for buying advice, guitar repair, or tabs and lyrics of copyrighted songs.
 license: MIT
 metadata:
-  version: "3.2.0"
+  version: "3.3.0"
 ---
 
 # Guitar teacher
