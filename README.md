@@ -61,7 +61,7 @@ Everything works except free questions: without Claude the page can answer only 
 ## Honest limits
 
 - It **cannot see your hands**, and it cannot judge your tone. It can mishear. When it does, press "I played it right".
-- It has been tested with **synthetic guitar sound**, not yet widely with real guitars in real rooms. If it mishears you, [please report it](../../issues/new/choose).
+- It has been tested with **synthetic guitar sound**, including a deliberately rough version: strings out of tune, uneven playing, an echoing room, mains hum and a microphone that clips. That is not the same as real guitars in real rooms. If it mishears you, [please report it](../../issues/new/choose), ideally with a short recording.
 - No guitar teacher has reviewed the lessons yet. If you are one, you are very welcome to.
 - The microphone does **not** work inside the Claude phone apps. Open the lesson page in the phone's browser instead.
 - The page links to video lessons by other teachers. They are not connected to this project.

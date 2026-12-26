@@ -9,17 +9,21 @@ const peaks=(m,hz)=>{let mx=0;for(const v of m)if(v>mx)mx=v;const o=[];for(let i
 const near=(ps,f,c=38)=>{const w=Math.max(f*(2**(c/1200)-1),1.7);let v=0;for(const[g,a]of ps)if(Math.abs(g-f)<w&&a>v)v=a;return v};
 // A new note is what appeared in the sound since just before the pluck, so strings still ringing do not confuse it.
 class Ear{
- constructor(rate,{gap=.14,seconds=90}={}){this.rate=rate;this.x=new Float32Array(rate*seconds|0);this.n=0;this.hop=Math.round(rate*.01);this.e=[];this.gap=gap;this.last=-9;this.wait=[];this.notes=[];this.floor=.02;this.loud=0}
+ constructor(rate,{gap=.14,seconds=90}={}){this.rate=rate;this.x=new Float32Array(rate*seconds|0);this.n=0;this.hop=Math.round(rate*.01);this.e=[];this.gap=gap;this.last=-9;this.wait=[];this.notes=[];this.floor=.02;this.loud=0;this.ref=0;this.devs=[];this.offTune=false;this.relook=false}
  push(chunk){const k=Math.min(chunk.length,this.x.length-this.n);this.x.set(k===chunk.length?chunk:chunk.subarray(0,k),this.n);this.n+=k;const out=[];
   while((this.e.length+1)*this.hop<=this.n){const a=this.e.length*this.hop;let h=0,l=0;for(let i=a;i<a+this.hop;i++){const v=this.x[i],d=v-.95*(i?this.x[i-1]:0);h+=d*d;l+=v*v}h=Math.sqrt(h/this.hop);l=Math.sqrt(l/this.hop);this.loud=l;const i=this.e.length;this.e.push(h);
    if(i>3)this.floor=Math.min(this.floor*1.002,Math.max(h,.0002));const from=Math.max(0,i-7);let p=0,c=0;for(let j=from;j<i-1;j++){p+=this.e[j];c++}p=c?p/c:0;const t=i*this.hop/this.rate;
    if(l>.0016&&h>Math.max(.0004,this.floor*4)&&h>p*1.7&&t-this.last>this.gap){this.last=t;this.wait.push(t)}}
   while(this.wait.length&&this.n>=(this.wait[0]+.22)*this.rate){const n=this.look(this.wait.shift());if(n){this.notes.push(n);out.push(n)}}return out}
  finish(){const out=[];while(this.wait.length){const n=this.look(this.wait.shift());if(n){this.notes.push(n);out.push(n)}}return out}
+ // A whole guitar tuned a little flat or sharp is learned, and notes already heard are heard again with it.
+ // Strings out of tune with each other cannot be learned: that is flagged, so the teacher can offer the tuner.
+ tuning(c){const D=this.devs;D.push(c);if(D.length>7)D.shift();this.offTune=D.slice(-5).filter(x=>Math.abs(x-this.ref)>33).length>=2;if(D.length<3)return;const m=[...D].sort((a,b)=>a-b)[D.length>>1],old=this.ref;
+  if(D.every(x=>Math.abs(x-m)<=15)&&Math.abs(m)>30&&Math.abs(m-old)>12){this.offTune=false;this.ref=Math.max(-50,Math.min(50,m));this.relook=true;this.notes=this.notes.map(n=>this.look(n.t)||n);this.relook=false}}
  look(t){const r=this.rate,n=Math.round(r*.18),size=16384,hz=r/size,on=Math.round(t*r),post=fftMag(this.x,on+Math.round(r*.025),n,size),pre=fftMag(this.x,on-n-Math.round(r*.012),n,size),d=post.map((v,i)=>Math.max(0,v-1.1*pre[i]));
-  const dp=peaks(d,hz),pp=peaks(post,hz),sal=[];let best=0,bm=null;for(let m=40;m<=84;m++){const f=GT.freq(m);let s=0;for(let h=1;h<=6;h++)s+=.8**(h-1)*Math.sqrt(near(dp,f*h));sal[m]=s;if(s>best){best=s;bm=m}}
-  const close=sal.map((s,m)=>s>=.93*best?GT.mod(m,12):-1).filter(x=>x>=0),ch=new Array(12).fill(0);for(let m=40;m<=79;m++)ch[m%12]+=Math.sqrt(near(pp,GT.freq(m),32));
-  const y=GT.pitch(this.x.subarray(Math.min(this.n,on+Math.round(r*.05)),Math.min(this.n,on+Math.round(r*.05)+4096)),r);if(y){const ym=Math.round(69+12*Math.log2(y/440));if(sal[ym]>=.45*best){bm=ym}}
+  const dp=peaks(d,hz),pp=peaks(post,hz),sal=[];const F=m=>GT.freq(m)*2**(this.ref/1200);let best=0,bm=null;for(let m=40;m<=84;m++){const f=F(m);let s=0;for(let h=1;h<=6;h++)s+=.8**(h-1)*Math.sqrt(near(dp,f*h));sal[m]=s;if(s>best){best=s;bm=m}}
+  const close=sal.map((s,m)=>s>=.93*best?GT.mod(m,12):-1).filter(x=>x>=0),ch=new Array(12).fill(0);for(let m=40;m<=79;m++)ch[m%12]+=Math.sqrt(near(pp,F(m),32));
+  const y=GT.pitch(this.x.subarray(Math.min(this.n,on+Math.round(r*.05)),Math.min(this.n,on+Math.round(r*.05)+4096)),r);if(y){const raw=69+12*Math.log2(y/440),ym=Math.round(raw-this.ref/100);if(sal[ym]>=.45*best){bm=ym}if(!this.relook){const was=this.ref;this.tuning(100*(raw-Math.round(raw-this.ref/100)));if(this.ref!==was){this.relook=true;const again=this.look(t);this.relook=false;return again}}}
   return best>0?{t,midi:bm,pcs:[...new Set([GT.mod(bm,12),...close])],chroma:ch}:null}
 }
 const tpl={};const template=frets=>{const k=frets.join();if(tpl[k])return tpl[k];const v=new Array(12).fill(0);frets.forEach((f,s)=>{if(f===null)return;const p=GT.midi(s,f);[[0,1],[12,.75],[19,.5],[24,.42],[28,.3]].forEach(([h,w])=>{if(p+h<=79)v[(p+h)%12]+=w})});return tpl[k]=v};

@@ -54,4 +54,4 @@ npm run test:page
 ## Making a release
 
 1. Raise the version in `plugin.json`, `SKILL.md` and `package.json`, and add it to `CHANGELOG.md`. A test checks that they agree.
-2. Push a tag with the same number, such as `v3.2.0`. GitHub runs the tests, builds the zip and makes the release.
+2. Push a tag with the same number, such as `v3.4.0`. GitHub runs the tests, builds the zip and makes the release.

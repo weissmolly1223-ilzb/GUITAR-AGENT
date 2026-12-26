@@ -1,5 +1,12 @@
 # Changes
 
+## 3.4.0
+
+- When you miss the same exercise twice, Claude looks at exactly which notes the microphone heard and gives you one tip made for that mistake. Without Claude, the lesson goes on as before.
+- It copes with a guitar that is out of tune as a whole: it learns how far off the guitar is and hears your notes correctly. If your strings are out of tune with each other, it says so and offers the tuner, instead of marking right notes wrong.
+- Every teaching message in the course is now at most 45 words. The extra detail sits behind "Explain more".
+- New listening tests with a rougher, more lifelike guitar and room: strings out of tune, uneven playing, echo, mains hum and a microphone that clips.
+
 ## 3.3.0
 
 - It says why a note was wrong, not only that it was: one fret too high or too low, a string that rang open because the finger did not press, or a pressed string that should ring open.
