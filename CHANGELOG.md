@@ -1,5 +1,10 @@
 # Changes
 
+## 3.4.1
+
+- The "your strings sound out of tune" warning is stricter: it needs at least three notes, half of them clearly off, and only comes up in single-note exercises. A guitar in tune no longer gets the warning by mistake.
+- The page tests are steadier on busy machines, and the two newest tests now run on GitHub too.
+
 ## 3.4.0
 
 - When you miss the same exercise twice, Claude looks at exactly which notes the microphone heard and gives you one tip made for that mistake. Without Claude, the lesson goes on as before.

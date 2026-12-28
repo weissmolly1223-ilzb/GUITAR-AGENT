@@ -18,7 +18,7 @@ class Ear{
  finish(){const out=[];while(this.wait.length){const n=this.look(this.wait.shift());if(n){this.notes.push(n);out.push(n)}}return out}
  // A whole guitar tuned a little flat or sharp is learned, and notes already heard are heard again with it.
  // Strings out of tune with each other cannot be learned: that is flagged, so the teacher can offer the tuner.
- tuning(c){const D=this.devs;D.push(c);if(D.length>7)D.shift();this.offTune=D.slice(-5).filter(x=>Math.abs(x-this.ref)>33).length>=2;if(D.length<3)return;const m=[...D].sort((a,b)=>a-b)[D.length>>1],old=this.ref;
+ tuning(c){const D=this.devs;D.push(c);if(D.length>7)D.shift();this.offTune=D.length>=3&&D.filter(x=>Math.abs(x-this.ref)>33).length>=Math.ceil(D.length*.5);if(D.length<3)return;const m=[...D].sort((a,b)=>a-b)[D.length>>1],old=this.ref;
   if(D.every(x=>Math.abs(x-m)<=15)&&Math.abs(m)>30&&Math.abs(m-old)>12){this.offTune=false;this.ref=Math.max(-50,Math.min(50,m));this.relook=true;this.notes=this.notes.map(n=>this.look(n.t)||n);this.relook=false}}
  look(t){const r=this.rate,n=Math.round(r*.18),size=16384,hz=r/size,on=Math.round(t*r),post=fftMag(this.x,on+Math.round(r*.025),n,size),pre=fftMag(this.x,on-n-Math.round(r*.012),n,size),d=post.map((v,i)=>Math.max(0,v-1.1*pre[i]));
   const dp=peaks(d,hz),pp=peaks(post,hz),sal=[];const F=m=>GT.freq(m)*2**(this.ref/1200);let best=0,bm=null;for(let m=40;m<=84;m++){const f=F(m);let s=0;for(let h=1;h<=6;h++)s+=.8**(h-1)*Math.sqrt(near(dp,f*h));sal[m]=s;if(s>best){best=s;bm=m}}
