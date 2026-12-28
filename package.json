@@ -1,6 +1,6 @@
 {
   "name": "guitar-agent",
-  "version": "3.4.1",
+  "version": "3.4.2",
   "private": true,
   "description": "Tests and build steps for the Guitar Teacher skill",
   "license": "MIT",

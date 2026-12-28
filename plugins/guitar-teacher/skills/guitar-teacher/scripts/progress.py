@@ -47,7 +47,14 @@ def save(s):
 
 
 def slug(t):
-    return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")[:40] or "skill"
+    t = re.sub(r"(?<![a-z])([a-g])[#♯]", r"\1-sharp ", t.lower())
+    t = re.sub(r"(?<![a-z])([a-g])♭", r"\1-flat ", t)
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:40] or "skill"
+
+
+def find(s, name):
+    """Id of a saved skill. Goes by its name, because older records and the lesson page leave ♯ and ♭ out of ids."""
+    return next((k for k, v in s["skills"].items() if not v.get("gone") and slug(v["name"]) == slug(name)), None)
 
 
 def merge(a, b):
@@ -106,13 +113,15 @@ def main(argv=None):
     if a.cmd == "level":
         s["level"], s["levelAt"] = a.level, t
     elif a.cmd == "add":
-        k = slug(a.name)
-        if k in s["skills"] and not s["skills"][k].get("gone"):
+        if find(s, a.name):
             raise SystemExit("That skill is already there. Use review.")
+        k = slug(a.name)
+        while k in s["skills"] and not s["skills"][k].get("gone"):
+            k += "-2"
         s["skills"][k] = {"name": a.name[:60], "box": 0, "last": today(), "due": plus(today(), 1), "at": t, **({"goal": a.goal} if a.goal else {})}
     elif a.cmd == "review":
-        v = s["skills"].get(slug(a.name))
-        if not v or v.get("gone"):
+        v = s["skills"].get(find(s, a.name))
+        if not v:
             raise SystemExit("No such skill. Names: " + ", ".join(x["name"] for x in s["skills"].values() if not x.get("gone")))
         v["box"] = {"clean": min(5, v["box"] + 1), "shaky": v["box"], "lost": max(0, v["box"] - 2)}[a.rating]
         v.update(last=today(), due=plus(today(), DAYS[v["box"]]), at=t)

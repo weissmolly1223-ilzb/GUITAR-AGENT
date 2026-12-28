@@ -1,5 +1,10 @@
 # Changes
 
+## 3.4.2
+
+- Asking for a particular song now gets a lesson on its technique, instead of Claude writing out copyrighted chords or tab.
+- In Claude Code chat lessons, sharps and flats are saved separately from plain notes, so F and F# no longer share a review date.
+
 ## 3.4.1
 
 - The "your strings sound out of tune" warning is stricter: it needs at least three notes, half of them clearly off, and only comes up in single-note exercises. A guitar in tune no longer gets the warning by mistake.
