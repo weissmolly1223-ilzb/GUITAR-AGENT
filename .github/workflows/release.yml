@@ -1,4 +1,4 @@
-# Push a tag such as v3.4.0 to make a release with the ready-made skill file.
+# Runs when a tag such as v3.4.0 is pushed, or made by publishing a release on GitHub. Adds the ready-made skill file.
 name: Release
 on:
   push:
@@ -18,5 +18,11 @@ jobs:
       - run: python3 tools/build_zip.py
       - name: Notes from the change log
         run: awk -v v="## ${GITHUB_REF_NAME#v}" 'index($0,"## ")==1{on=(index($0,v)==1);next} on' CHANGELOG.md > notes.md
-      - run: gh release create "$GITHUB_REF_NAME" dist/guitar-teacher.zip --title "Guitar Teacher ${GITHUB_REF_NAME#v}" --notes-file notes.md
+      - name: Add the zip to the release, or make the release if there is none yet
+        run: |
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/guitar-teacher.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/guitar-teacher.zip --title "Guitar Teacher ${GITHUB_REF_NAME#v}" --notes-file notes.md
+          fi
         env: { GH_TOKEN: "${{ github.token }}" }
